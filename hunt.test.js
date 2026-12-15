@@ -18,3 +18,19 @@ test('The original board keeps the visually verified mark among multiple finalis
     assert.deepEqual([meta.width, meta.height, meta.format], [280, 280, 'png'])
   }
 })
+
+import { rank } from './spectrum.js'
+import { readFileSync } from 'node:fs'
+test('Fourier shortlist reproduces the four crops sent to Jev in both directions', async () => {
+  const { reference, candidates } = await load()
+  const { rounds, match } = JSON.parse(readFileSync('data/fourier.json'))
+  const shortlist = candidates.filter((c) => holes(c) >= 4)
+  const top = rank(reference, shortlist)
+    .slice(0, 4)
+    .map((r) => r.region)
+  assert.deepEqual(top[0].box, match)
+  const boxes = shortlist.filter((r) => top.includes(r)).map((r) => r.box)
+  assert.deepEqual(rounds[0].boxes, boxes)
+  assert.deepEqual(rounds[1].boxes, boxes.toReversed())
+  for (const r of rounds) assert.deepEqual(r.selected, match)
+})

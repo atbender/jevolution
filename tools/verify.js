@@ -38,45 +38,65 @@ try {
     await act('close')
     await pick('.hero-copy [data-go=hunt]')
     await page.waitForSelector('#reading strong')
+    await act('scope')
+    await pick('.ranks button:last-child')
+    assert.match(await page.innerText('#rankInfo'), /Rank 10/)
+    await act('close')
     await act('finish')
-    assert.match(await page.innerText('#reading'), /99%/)
+    assert.match(await page.innerText('#reading'), /100%/)
     await layout()
     await pick('#forward button')
     await act('next')
     await act('inspect')
     await act('close')
     await layout()
+    await act('final')
+    await page.waitForSelector('.falseMark')
+    await act('compare')
+    await act('close')
     await pick('.copy [data-go=play]')
     await layout()
     let series = 1
-    const mode = width === 390 ? 'miss' : width === 320 ? 'tie' : 'win'
+    const mode = width === 390 ? 'miss' : width === 320 ? 'slow' : 'win'
     await act('begin')
     for (const [i, g] of leagues[series].generations.entries()) {
       const correct = g.board.indexOf(0)
-      const pos = mode === 'win' ? correct : mode === 'tie' ? g.arena.index : (correct + 1) % 9
+      const pos = mode === 'miss' ? (correct + 1) % 9 : correct
+      await page.waitForSelector('.tile:enabled')
+      if (mode === 'slow' || i === 4) {
+        await page.waitForSelector('#model.' + (i === 4 ? 'miss' : 'found'))
+        assert.equal(await page.locator('.tile:enabled').count(), 9)
+        assert.equal(await page.locator('.tile b').count(), 0)
+        assert.equal(await page.innerText('#verdict'), i === 4 ? 'Jev missed!' : 'Jev found it!')
+      }
       await pick('.tile[data-index="' + pos + '"]')
+      await page.waitForSelector('[data-do=continue]')
+      assert.equal(
+        await page.innerText('#model strong'),
+        (g.arena.elapsedMs / 1000).toFixed(3) + ' s',
+      )
       assert.equal(await page.locator('.tile.correct').getAttribute('data-index'), String(correct))
       assert.equal(await page.locator('.tile:disabled').count(), 9)
       await layout()
       await act('continue')
     }
-    assert.equal(
-      await page.innerText('h2'),
-      mode === 'win' ? 'You beat Jev!' : mode === 'miss' ? 'Jev wins.' : 'It’s a draw.',
-    )
+    assert.equal(await page.innerText('h2'), mode === 'win' ? 'You beat Jev!' : 'Jev wins.')
     await layout()
     await act('again')
     await act('switch')
-    assert.match(await page.innerText('.readings'), /04/)
+    assert.equal(await page.inputValue('#track'), '3')
     await page.close()
     console.log(width + 'px', mode, 'OK')
   }
   const motion = await browser.newPage({ viewport: { width: 1280, height: 760 } })
   motion.on('pageerror', (err) => issues.push(err.message))
   await motion.goto(pathToFileURL('dist/index.html').href)
-  const [archive] = await Promise.all([motion.waitForEvent('download'), motion.click('#source')])
-  assert.equal(archive.suggestedFilename(), 'Jevolution-source.zip')
-  assert.ok(readFileSync(await archive.path()).equals(readFileSync('dist/Jevolution-source.zip')))
+  assert.equal(
+    await motion.getAttribute('#source', 'href'),
+    'https://github.com/atbender/jevolution',
+  )
+  assert.equal(await motion.getAttribute('#source', 'download'), null)
+  assert.equal(await motion.getAttribute('#source', 'target'), '_blank')
   await motion.click('.hero-copy [data-go=hunt]')
   await motion.waitForSelector('#reading strong')
   await motion.click('[data-do=toggle]')
@@ -87,13 +107,17 @@ try {
   await motion.waitForSelector('#forward [data-go=evolve]')
   await motion.waitForSelector('[aria-label=Replay]')
   await motion.click('#forward [data-go=evolve]')
+  await motion.waitForSelector('#child svg')
+  const initial = await motion.innerHTML('#child')
+  await motion.waitForTimeout(1300)
+  assert.notEqual(await motion.innerHTML('#child'), initial)
   await motion.waitForSelector('[aria-label="Replay evolution"]')
   assert.equal(await motion.innerText('.steps [aria-current]'), '05')
-  await motion.goto(pathToFileURL('dist/index.html').href + '#play-04')
+  await motion.goto(pathToFileURL('dist/index.html').href + '#play-12')
   await motion.waitForSelector('[data-do=begin]')
-  assert.match(await motion.innerText('.readings'), /04/)
+  assert.equal(await motion.inputValue('#track'), '11')
   await motion.close()
-  console.log('Animation, pause, source download and series links OK')
+  console.log('Animation, pause, repository link and series links OK')
   assert.deepEqual(issues, [])
 } finally {
   await browser.close()

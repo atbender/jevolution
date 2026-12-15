@@ -1,11 +1,28 @@
+import { rank, spectrum } from './spectrum.js'
 import { build } from 'esbuild'
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises'
 import { execFileSync } from 'node:child_process'
 import { load, render, holes } from './vision.js'
 const b64 = async (path) => (await readFile(path)).toString('base64')
-const { candidates } = await load()
+const { reference, candidates } = await load()
 
-const shortlist = candidates.filter((c) => holes(c) >= 4)
+const threshold = Math.ceil(holes(reference) / 2)
+const filtered = candidates.filter((c) => holes(c) >= threshold)
+const ranked = rank(reference, filtered)
+const shortlist = filtered.filter((r) => ranked.slice(0, 4).some((item) => item.region === r))
+const encode = (mag) =>
+  Buffer.from(mag.map((n) => Math.min(255, Math.round(43 * Math.log1p(n))))).toString('base64')
+const frequency = {
+  reference: encode(spectrum(reference)),
+  rows: await Promise.all(
+    ranked.map(async (item) => ({
+      score: item.similarity,
+      mag: encode(item.mag),
+      png: (await render(item.region, 140)).toString('base64'),
+      label: shortlist.indexOf(item.region),
+    })),
+  ),
+}
 const crops = await Promise.all(
   shortlist.map(async (c) => (await render(c, 140)).toString('base64')),
 )
@@ -31,6 +48,10 @@ execFileSync('zip', [
   'README.md',
   'result.json',
   'data/league.json',
+  'data/fourier.json',
+  'data/races.json',
+  'spectrum.js',
+  'benchmark.js',
   'assets/ref.png',
   'assets/puzzle.jpg',
   '.gitignore',
@@ -44,9 +65,8 @@ const bundle = await build({
   define: {
     PUZZLE: JSON.stringify('data:image/jpeg;base64,' + (await b64('assets/puzzle.jpg'))),
     CROPS: JSON.stringify(crops),
-    SOURCE_ZIP: JSON.stringify(
-      'data:application/zip;base64,' + (await b64('dist/Jevolution-source.zip')),
-    ),
+    FREQUENCY: JSON.stringify(frequency),
+    FILTERED_BOXES: JSON.stringify(filtered.map((c) => c.box)),
   },
 })
 const fonts = ['@fontsource-variable/manrope', '@fontsource/ibm-plex-mono']

@@ -20,7 +20,7 @@ export function changes(bits) {
   return bits.toString(2).replaceAll('0', '').length
 }
 
-export function breed(random, previous) {
+export function breed(random, previous, trace) {
   const size = 8
   const parents = previous
     ? previous.pool
@@ -39,6 +39,7 @@ export function breed(random, previous) {
     const from = parents.length ? [parents[random(3)], parents[random(3)]] : []
     const split = random(limit + 1)
     let bits = (from[0] & split) | (from[1] & ~split)
+    const mixed = bits
     if (!previous) {
       while (changes(bits) < 5) bits |= 1 << random(edges.length)
     } else {
@@ -50,7 +51,24 @@ export function breed(random, previous) {
     if (!bits || changes(bits) > 6 || pool.has(bits)) continue
     pool.add(bits)
     ancestry[bits] = from
+    if (trace) trace[bits] = { mixed, split }
   }
   if (pool.size !== size) throw new Error('Population failed to diversify')
   return { pool: shuffle([...pool], random), parents, ancestry }
+}
+
+// Additional race boards branch from the original parents Jev ranked. Each
+// branch gets fresh mutations without paying to judge an extra breeding pool.
+export function raceSeries(leagues) {
+  return Array.from({ length: 8 }, (_, i) => {
+    const seed = 89181 + i * 239
+    const random = generator(seed)
+    const generations = Array.from({ length: 5 }, (_, round) => {
+      const source = leagues[(i + round) % leagues.length]
+      const previous = source.generations[round - 1]
+      const { pool } = breed(random, previous)
+      return { parentSeed: previous ? source.seed : null, board: shuffle([0, ...pool], random) }
+    })
+    return { seed, generations }
+  })
 }

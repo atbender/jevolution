@@ -1,0 +1,1762 @@
+[
+  {
+    "seed": 89181,
+    "generations": [
+      {
+        "parentSeed": null,
+        "board": [
+          197712,
+          713,
+          32966,
+          786824,
+          540809,
+          1059330,
+          0,
+          1311762,
+          10632
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "G",
+          "index": 6,
+          "probabilities": {
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 0.02,
+            "E": 0.02,
+            "F": 0,
+            "G": 0.94,
+            "H": 0.01,
+            "I": 0.01
+          },
+          "confidence": 0.93,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 1153
+        }
+      },
+      {
+        "parentSeed": 1879,
+        "board": [
+          1118215,
+          0,
+          91140,
+          90644,
+          316418,
+          21506,
+          73732,
+          90628,
+          1118214
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "B",
+          "index": 1,
+          "probabilities": {
+            "A": 0.01,
+            "B": 0.63,
+            "C": 0.01,
+            "D": 0,
+            "E": 0,
+            "F": 0,
+            "G": 0.3,
+            "H": 0.05,
+            "I": 0
+          },
+          "confidence": 0.58,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 509
+        }
+      },
+      {
+        "parentSeed": 2917,
+        "board": [
+          0,
+          287232,
+          287238,
+          156160,
+          139776,
+          287492,
+          287236,
+          286726,
+          140034
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "A",
+          "index": 0,
+          "probabilities": {
+            "A": 0.63,
+            "B": 0.17,
+            "C": 0.01,
+            "D": 0.01,
+            "E": 0.06,
+            "F": 0.02,
+            "G": 0.06,
+            "H": 0.03,
+            "I": 0.01
+          },
+          "confidence": 0.58,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 811
+        }
+      },
+      {
+        "parentSeed": 7301,
+        "board": [
+          16384,
+          24578,
+          16388,
+          8192,
+          24576,
+          57860,
+          0,
+          40960,
+          24580
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "A",
+          "index": 0,
+          "probabilities": {
+            "A": 0.31,
+            "B": 0.01,
+            "C": 0.11,
+            "D": 0.08,
+            "E": 0.07,
+            "F": 0.01,
+            "G": 0.19,
+            "H": 0.01,
+            "I": 0.21
+          },
+          "confidence": 0.22,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 997
+        }
+      },
+      {
+        "parentSeed": 431,
+        "board": [
+          8320,
+          160,
+          8192,
+          262272,
+          270352,
+          0,
+          270336,
+          128,
+          1318912
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "F",
+          "index": 5,
+          "probabilities": {
+            "A": 0.04,
+            "B": 0,
+            "C": 0.14,
+            "D": 0.04,
+            "E": 0.01,
+            "F": 0.59,
+            "G": 0.08,
+            "H": 0.03,
+            "I": 0.07
+          },
+          "confidence": 0.54,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 637
+        }
+      }
+    ]
+  },
+  {
+    "seed": 89420,
+    "generations": [
+      {
+        "parentSeed": null,
+        "board": [
+          54273,
+          1182216,
+          606721,
+          665601,
+          25624,
+          263489,
+          0,
+          1152000,
+          263690
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "G",
+          "index": 6,
+          "probabilities": {
+            "A": 0,
+            "B": 0,
+            "C": 0.05,
+            "D": 0,
+            "E": 0,
+            "F": 0,
+            "G": 0.93,
+            "H": 0.02,
+            "I": 0
+          },
+          "confidence": 0.92,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 629
+        }
+      },
+      {
+        "parentSeed": 2917,
+        "board": [
+          796032,
+          198016,
+          82048,
+          0,
+          622784,
+          279044,
+          287238,
+          287236,
+          950400
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "D",
+          "index": 3,
+          "probabilities": {
+            "A": 0,
+            "B": 0,
+            "C": 0.13,
+            "D": 0.45,
+            "E": 0,
+            "F": 0.1,
+            "G": 0.01,
+            "H": 0.31,
+            "I": 0
+          },
+          "confidence": 0.38,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 460
+        }
+      },
+      {
+        "parentSeed": 7301,
+        "board": [
+          26625,
+          2080,
+          17024,
+          18440,
+          10275,
+          24581,
+          8224,
+          0,
+          16896
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "H",
+          "index": 7,
+          "probabilities": {
+            "A": 0.01,
+            "B": 0.01,
+            "C": 0.04,
+            "D": 0.01,
+            "E": 0,
+            "F": 0.08,
+            "G": 0.01,
+            "H": 0.65,
+            "I": 0.19
+          },
+          "confidence": 0.61,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 784
+        }
+      },
+      {
+        "parentSeed": 431,
+        "board": [
+          262304,
+          270464,
+          303236,
+          270340,
+          0,
+          270496,
+          262272,
+          327808,
+          270468
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "E",
+          "index": 4,
+          "probabilities": {
+            "A": 0,
+            "B": 0.06,
+            "C": 0.01,
+            "D": 0.12,
+            "E": 0.74,
+            "F": 0,
+            "G": 0.01,
+            "H": 0.01,
+            "I": 0.05
+          },
+          "confidence": 0.71,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 518
+        }
+      },
+      {
+        "parentSeed": 1879,
+        "board": [
+          24640,
+          16384,
+          0,
+          73732,
+          16404,
+          8196,
+          73728,
+          4100,
+          512
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "B",
+          "index": 1,
+          "probabilities": {
+            "A": 0.04,
+            "B": 0.47,
+            "C": 0.13,
+            "D": 0.01,
+            "E": 0,
+            "F": 0.1,
+            "G": 0,
+            "H": 0,
+            "I": 0.25
+          },
+          "confidence": 0.4,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 470
+        }
+      }
+    ]
+  },
+  {
+    "seed": 89659,
+    "generations": [
+      {
+        "parentSeed": null,
+        "board": [
+          17560,
+          262593,
+          1181736,
+          73777,
+          1572940,
+          0,
+          1074178,
+          77827,
+          9440
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "F",
+          "index": 5,
+          "probabilities": {
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 0.02,
+            "E": 0,
+            "F": 0.9,
+            "G": 0.02,
+            "H": 0.06,
+            "I": 0
+          },
+          "confidence": 0.89,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 738
+        }
+      },
+      {
+        "parentSeed": 7301,
+        "board": [
+          9729,
+          536096,
+          795680,
+          270850,
+          630784,
+          622596,
+          0,
+          27137,
+          795936
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "G",
+          "index": 6,
+          "probabilities": {
+            "A": 0.01,
+            "B": 0,
+            "C": 0.01,
+            "D": 0.01,
+            "E": 0,
+            "F": 0.02,
+            "G": 0.92,
+            "H": 0.02,
+            "I": 0.01
+          },
+          "confidence": 0.91,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 703
+        }
+      },
+      {
+        "parentSeed": 431,
+        "board": [
+          336000,
+          327684,
+          0,
+          270468,
+          8324,
+          327808,
+          852100,
+          327814,
+          336004
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "C",
+          "index": 2,
+          "probabilities": {
+            "A": 0.03,
+            "B": 0.06,
+            "C": 0.68,
+            "D": 0.07,
+            "E": 0.09,
+            "F": 0.03,
+            "G": 0,
+            "H": 0.01,
+            "I": 0.03
+          },
+          "confidence": 0.64,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 476
+        }
+      },
+      {
+        "parentSeed": 1879,
+        "board": [
+          1048576,
+          8320,
+          1024,
+          24576,
+          2048,
+          2,
+          8192,
+          0,
+          12288
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "H",
+          "index": 7,
+          "probabilities": {
+            "A": 0.2,
+            "B": 0.01,
+            "C": 0.01,
+            "D": 0.04,
+            "E": 0.01,
+            "F": 0.06,
+            "G": 0.06,
+            "H": 0.59,
+            "I": 0.02
+          },
+          "confidence": 0.54,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 637
+        }
+      },
+      {
+        "parentSeed": 2917,
+        "board": [
+          8448,
+          270336,
+          274432,
+          0,
+          303364,
+          12292,
+          266244,
+          286724,
+          286726
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "D",
+          "index": 3,
+          "probabilities": {
+            "A": 0.05,
+            "B": 0.14,
+            "C": 0.02,
+            "D": 0.5,
+            "E": 0.01,
+            "F": 0.04,
+            "G": 0.01,
+            "H": 0.22,
+            "I": 0.01
+          },
+          "confidence": 0.44,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 644
+        }
+      }
+    ]
+  },
+  {
+    "seed": 89898,
+    "generations": [
+      {
+        "parentSeed": null,
+        "board": [
+          272904,
+          0,
+          327904,
+          163892,
+          8341,
+          361984,
+          1051908,
+          1097858,
+          196660
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "B",
+          "index": 1,
+          "probabilities": {
+            "A": 0.01,
+            "B": 0.9,
+            "C": 0.01,
+            "D": 0,
+            "E": 0.01,
+            "F": 0,
+            "G": 0,
+            "H": 0.01,
+            "I": 0.06
+          },
+          "confidence": 0.89,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 485
+        }
+      },
+      {
+        "parentSeed": 431,
+        "board": [
+          786688,
+          270596,
+          393474,
+          794757,
+          794756,
+          336004,
+          459008,
+          434434,
+          0
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "I",
+          "index": 8,
+          "probabilities": {
+            "A": 0.02,
+            "B": 0.18,
+            "C": 0.01,
+            "D": 0,
+            "E": 0.01,
+            "F": 0.02,
+            "G": 0,
+            "H": 0,
+            "I": 0.76
+          },
+          "confidence": 0.73,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 625
+        }
+      },
+      {
+        "parentSeed": 1879,
+        "board": [
+          4098,
+          1114132,
+          65536,
+          69636,
+          6,
+          0,
+          278532,
+          81924,
+          90628
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "F",
+          "index": 5,
+          "probabilities": {
+            "A": 0.02,
+            "B": 0,
+            "C": 0.26,
+            "D": 0.03,
+            "E": 0,
+            "F": 0.47,
+            "G": 0.04,
+            "H": 0.11,
+            "I": 0.07
+          },
+          "confidence": 0.4,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 460
+        }
+      },
+      {
+        "parentSeed": 2917,
+        "board": [
+          25088,
+          286720,
+          287232,
+          270848,
+          25216,
+          8196,
+          8448,
+          0,
+          10496
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "H",
+          "index": 7,
+          "probabilities": {
+            "A": 0.03,
+            "B": 0.04,
+            "C": 0.01,
+            "D": 0.02,
+            "E": 0.02,
+            "F": 0.23,
+            "G": 0.03,
+            "H": 0.61,
+            "I": 0.01
+          },
+          "confidence": 0.56,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 650
+        }
+      },
+      {
+        "parentSeed": 7301,
+        "board": [
+          16384,
+          8321,
+          8224,
+          16385,
+          0,
+          8200,
+          8192,
+          24576,
+          1073152
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "E",
+          "index": 4,
+          "probabilities": {
+            "A": 0.16,
+            "B": 0.01,
+            "C": 0.01,
+            "D": 0.17,
+            "E": 0.38,
+            "F": 0.01,
+            "G": 0.06,
+            "H": 0.19,
+            "I": 0.01
+          },
+          "confidence": 0.3,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 487
+        }
+      }
+    ]
+  },
+  {
+    "seed": 90137,
+    "generations": [
+      {
+        "parentSeed": null,
+        "board": [
+          279600,
+          805120,
+          786473,
+          598530,
+          395330,
+          67112,
+          41105,
+          1189920,
+          0
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "I",
+          "index": 8,
+          "probabilities": {
+            "A": 0,
+            "B": 0.02,
+            "C": 0,
+            "D": 0,
+            "E": 0,
+            "F": 0,
+            "G": 0,
+            "H": 0.01,
+            "I": 0.97
+          },
+          "confidence": 0.97,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 640
+        }
+      },
+      {
+        "parentSeed": 1879,
+        "board": [
+          514,
+          1052678,
+          90628,
+          282626,
+          1052682,
+          0,
+          1118214,
+          30212,
+          28678
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "F",
+          "index": 5,
+          "probabilities": {
+            "A": 0.02,
+            "B": 0,
+            "C": 0.18,
+            "D": 0.01,
+            "E": 0.01,
+            "F": 0.74,
+            "G": 0,
+            "H": 0.01,
+            "I": 0.03
+          },
+          "confidence": 0.71,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 473
+        }
+      },
+      {
+        "parentSeed": 2917,
+        "board": [
+          25094,
+          139780,
+          287238,
+          286726,
+          0,
+          287236,
+          286724,
+          158212,
+          410116
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "E",
+          "index": 4,
+          "probabilities": {
+            "A": 0,
+            "B": 0.25,
+            "C": 0,
+            "D": 0,
+            "E": 0.69,
+            "F": 0.02,
+            "G": 0.01,
+            "H": 0,
+            "I": 0.03
+          },
+          "confidence": 0.65,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 815
+        }
+      },
+      {
+        "parentSeed": 7301,
+        "board": [
+          512,
+          24576,
+          1056768,
+          8194,
+          0,
+          27136,
+          8196,
+          8192,
+          73728
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "E",
+          "index": 4,
+          "probabilities": {
+            "A": 0.1,
+            "B": 0.07,
+            "C": 0.02,
+            "D": 0.01,
+            "E": 0.54,
+            "F": 0.01,
+            "G": 0.08,
+            "H": 0.15,
+            "I": 0.02
+          },
+          "confidence": 0.48,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 467
+        }
+      },
+      {
+        "parentSeed": 431,
+        "board": [
+          262336,
+          0,
+          640,
+          8192,
+          262144,
+          270336,
+          1318912,
+          8320,
+          128
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "B",
+          "index": 1,
+          "probabilities": {
+            "A": 0.01,
+            "B": 0.42,
+            "C": 0.01,
+            "D": 0.1,
+            "E": 0.28,
+            "F": 0.05,
+            "G": 0.01,
+            "H": 0.06,
+            "I": 0.06
+          },
+          "confidence": 0.35,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 469
+        }
+      }
+    ]
+  },
+  {
+    "seed": 90376,
+    "generations": [
+      {
+        "parentSeed": null,
+        "board": [
+          622850,
+          819203,
+          83232,
+          65685,
+          0,
+          1073282,
+          32922,
+          12577,
+          18880
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "E",
+          "index": 4,
+          "probabilities": {
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 0,
+            "E": 0.96,
+            "F": 0.02,
+            "G": 0,
+            "H": 0.01,
+            "I": 0.01
+          },
+          "confidence": 0.96,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 553
+        }
+      },
+      {
+        "parentSeed": 2917,
+        "board": [
+          294976,
+          475394,
+          0,
+          287236,
+          262148,
+          198016,
+          803844,
+          57348,
+          16900
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "E",
+          "index": 4,
+          "probabilities": {
+            "A": 0.01,
+            "B": 0,
+            "C": 0.32,
+            "D": 0.04,
+            "E": 0.43,
+            "F": 0.01,
+            "G": 0,
+            "H": 0.09,
+            "I": 0.1
+          },
+          "confidence": 0.36,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 458
+        }
+      },
+      {
+        "parentSeed": 7301,
+        "board": [
+          8192,
+          16513,
+          0,
+          26628,
+          25093,
+          8212,
+          17029,
+          17024,
+          8224
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "C",
+          "index": 2,
+          "probabilities": {
+            "A": 0.2,
+            "B": 0.03,
+            "C": 0.57,
+            "D": 0.03,
+            "E": 0.05,
+            "F": 0.01,
+            "G": 0,
+            "H": 0.07,
+            "I": 0.04
+          },
+          "confidence": 0.52,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 457
+        }
+      },
+      {
+        "parentSeed": 431,
+        "board": [
+          272512,
+          270336,
+          128,
+          270468,
+          270528,
+          262272,
+          8320,
+          262144,
+          0
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "I",
+          "index": 8,
+          "probabilities": {
+            "A": 0.01,
+            "B": 0.21,
+            "C": 0.09,
+            "D": 0.06,
+            "E": 0.01,
+            "F": 0.09,
+            "G": 0.02,
+            "H": 0.2,
+            "I": 0.31
+          },
+          "confidence": 0.22,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 484
+        }
+      },
+      {
+        "parentSeed": 1879,
+        "board": [
+          8704,
+          0,
+          8196,
+          139264,
+          8256,
+          8192,
+          9216,
+          4,
+          16384
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "I",
+          "index": 8,
+          "probabilities": {
+            "A": 0.04,
+            "B": 0.33,
+            "C": 0.09,
+            "D": 0.02,
+            "E": 0.02,
+            "F": 0.06,
+            "G": 0,
+            "H": 0.01,
+            "I": 0.43
+          },
+          "confidence": 0.36,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 450
+        }
+      }
+    ]
+  },
+  {
+    "seed": 90615,
+    "generations": [
+      {
+        "parentSeed": null,
+        "board": [
+          2225,
+          0,
+          533264,
+          164048,
+          1212456,
+          1310758,
+          534531,
+          1049412,
+          249856
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "B",
+          "index": 1,
+          "probabilities": {
+            "A": 0,
+            "B": 0.96,
+            "C": 0,
+            "D": 0,
+            "E": 0,
+            "F": 0,
+            "G": 0.01,
+            "H": 0,
+            "I": 0.03
+          },
+          "confidence": 0.96,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 460
+        }
+      },
+      {
+        "parentSeed": 7301,
+        "board": [
+          558112,
+          328704,
+          0,
+          65564,
+          589836,
+          27137,
+          795680,
+          795696,
+          66060
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "C",
+          "index": 2,
+          "probabilities": {
+            "A": 0,
+            "B": 0.02,
+            "C": 0.94,
+            "D": 0,
+            "E": 0.01,
+            "F": 0.02,
+            "G": 0.01,
+            "H": 0,
+            "I": 0
+          },
+          "confidence": 0.93,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 469
+        }
+      },
+      {
+        "parentSeed": 431,
+        "board": [
+          0,
+          336005,
+          335876,
+          327684,
+          336004,
+          270468,
+          8324,
+          262276,
+          270484
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "A",
+          "index": 0,
+          "probabilities": {
+            "A": 0.61,
+            "B": 0.01,
+            "C": 0.13,
+            "D": 0.11,
+            "E": 0.01,
+            "F": 0.02,
+            "G": 0.04,
+            "H": 0.05,
+            "I": 0.02
+          },
+          "confidence": 0.56,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 780
+        }
+      },
+      {
+        "parentSeed": 1879,
+        "board": [
+          258,
+          8193,
+          5122,
+          32,
+          8192,
+          2,
+          262146,
+          0,
+          8200
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "H",
+          "index": 7,
+          "probabilities": {
+            "A": 0.01,
+            "B": 0.07,
+            "C": 0,
+            "D": 0,
+            "E": 0.26,
+            "F": 0.03,
+            "G": 0.02,
+            "H": 0.57,
+            "I": 0.04
+          },
+          "confidence": 0.52,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 470
+        }
+      },
+      {
+        "parentSeed": 2917,
+        "board": [
+          12544,
+          8452,
+          8448,
+          286724,
+          270340,
+          8192,
+          0,
+          532736,
+          278788
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "E",
+          "index": 4,
+          "probabilities": {
+            "A": 0.01,
+            "B": 0.05,
+            "C": 0.01,
+            "D": 0.05,
+            "E": 0.53,
+            "F": 0.14,
+            "G": 0.19,
+            "H": 0,
+            "I": 0.02
+          },
+          "confidence": 0.47,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 602
+        }
+      }
+    ]
+  },
+  {
+    "seed": 90854,
+    "generations": [
+      {
+        "parentSeed": null,
+        "board": [
+          100482,
+          1049028,
+          106536,
+          132896,
+          33866,
+          77889,
+          0,
+          524962,
+          67595
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "G",
+          "index": 6,
+          "probabilities": {
+            "A": 0,
+            "B": 0,
+            "C": 0.01,
+            "D": 0,
+            "E": 0,
+            "F": 0.02,
+            "G": 0.96,
+            "H": 0,
+            "I": 0.01
+          },
+          "confidence": 0.96,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 443
+        }
+      },
+      {
+        "parentSeed": 431,
+        "board": [
+          327812,
+          336004,
+          794756,
+          0,
+          1843332,
+          950656,
+          295168,
+          134,
+          794628
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "D",
+          "index": 3,
+          "probabilities": {
+            "A": 0.02,
+            "B": 0.03,
+            "C": 0.01,
+            "D": 0.91,
+            "E": 0.01,
+            "F": 0.01,
+            "G": 0,
+            "H": 0,
+            "I": 0.01
+          },
+          "confidence": 0.9,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 455
+        }
+      },
+      {
+        "parentSeed": 1879,
+        "board": [
+          4098,
+          0,
+          6146,
+          90628,
+          77828,
+          1114628,
+          1048578,
+          65538,
+          4
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "B",
+          "index": 1,
+          "probabilities": {
+            "A": 0.01,
+            "B": 0.76,
+            "C": 0,
+            "D": 0.01,
+            "E": 0.01,
+            "F": 0.01,
+            "G": 0.03,
+            "H": 0.04,
+            "I": 0.13
+          },
+          "confidence": 0.73,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 1339
+        }
+      },
+      {
+        "parentSeed": 2917,
+        "board": [
+          272640,
+          270337,
+          25344,
+          287232,
+          256,
+          8452,
+          0,
+          8448,
+          352772
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "G",
+          "index": 6,
+          "probabilities": {
+            "A": 0.01,
+            "B": 0.05,
+            "C": 0.07,
+            "D": 0.04,
+            "E": 0.19,
+            "F": 0.14,
+            "G": 0.31,
+            "H": 0.17,
+            "I": 0.02
+          },
+          "confidence": 0.22,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 636
+        }
+      },
+      {
+        "parentSeed": 7301,
+        "board": [
+          16384,
+          8196,
+          8208,
+          139265,
+          24576,
+          24705,
+          8192,
+          26625,
+          0
+        ],
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "I",
+          "index": 8,
+          "probabilities": {
+            "A": 0.17,
+            "B": 0.25,
+            "C": 0.01,
+            "D": 0.02,
+            "E": 0.13,
+            "F": 0.02,
+            "G": 0.08,
+            "H": 0.01,
+            "I": 0.31
+          },
+          "confidence": 0.22,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 494
+        }
+      }
+    ]
+  }
+]

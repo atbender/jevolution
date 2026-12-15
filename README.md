@@ -15,21 +15,27 @@ npm ci
 npm run build
 ```
 
-Open `dist/index.html` directly in a browser. It includes the art, fonts, game logic, decisions, and a downloadable source archive. There are no runtime network requests or API keys. Personal bests stay in local storage when available.
+Open `dist/index.html` directly in a browser. It includes the art, fonts, game logic, decisions, and a link to the public repository. There are no runtime network requests or API keys. Personal bests stay in local storage when available.
 
 ## What happened
 
 1. **Hunt.** Threshold the red channel of the [original puzzle](https://pbs.twimg.com/media/HZicDELakAAsa1W.jpg?name=orig). Group connected pixels, discard tiny fragments, then count enclosed background pockets. Keep shapes with at least half as many pockets as the [TypeSafe reference](https://framerusercontent.com/images/kcuF2BEp5XaVfkmFB634IPRKQH0.png). This puzzle-specific heuristic reduced 1,542 regions to ten finalists. It can miss broken marks.
-2. **Verify.** Jev 1.14 saw the ten normalized crops as image options, with no coordinates. It picked H and then C in reverse order. Both decisions assigned the same crop 99% probability. The original mark is 21 × 28 pixels with its upper left at (1176, 600). See [the two decisions](result.json). The solver never reads the test fixture.
-3. **Evolve.** A bit mask toggles lines on a traced TypeSafe symbol. Each first generation starts with eight different five-edit variants. Jev gets a reference and eight fakes and chooses the closest one. Two elites survive. Children inherit edges from the top three by Jev probability, with a mutation that can add or restore a line. Repeated variants and the exact original are excluded. The fitness percentages describe a choice among fakes.
-4. **Rematch.** Insert one original and shuffle. Jev sees both a list of nine separate image options and, in a different call, a single 3 × 3 grid with nine position choices. The player faces the recorded grid decision with the same marks and positions. One point per correct answer. Equal scores draw. The clock tracks personal bests and has no effect on points.
+2. **Original verification.** Jev 1.14 saw the ten normalized crops as image options, with no coordinates. It picked H and then C in reverse order. Both decisions assigned the same crop 99% probability. The original mark is 21 × 28 pixels with its upper left at (1176, 600). See [the two decisions](result.json). The solver never reads the test fixture.
+3. **Fourier lab.** The current hunt transforms each of the ten filtered shapes and the reference into centered 32 × 32 magnitude spectra. Rank by cosine similarity over the inner eight frequency bins in radius, skipping the center. The heat maps use log brightness for display. Send the top four in puzzle order, then reverse that order. Jev picked D and A, the same mark both times. See [the Fourier run](data/fourier.json). On this puzzle, the [benchmark](benchmark.js) ranked the mark third using spectra alone and first after shape filtering. Median local filtering time over nine runs was about 10 ms for shapes and another 0.6 ms for those ten spectra. Transforming all 1,542 regions took about 84 ms. Timings exclude segmentation and API calls.
+4. **Evolve.** A bit mask toggles lines on a traced TypeSafe symbol. Each first generation starts with eight different five-edit variants. Jev gets a reference and eight fakes and chooses the closest one. Two elites survive. Children inherit edges from the top three by Jev probability, with a mutation that can add or restore a line. Repeated variants and the exact original are excluded. The fitness percentages describe a choice among fakes.
+5. **Race.** Insert one original and shuffle. Jev sees both a list of nine separate image options and, in a different call, a single 3 × 3 grid with nine position choices. The player faces the recorded grid decision with the same marks and positions. The first correct pick earns the round. Both misses and simultaneous correct picks score zero. The human clock runs from reveal to click. Jev replays the actual measured OpenRouter request duration, including network latency. Both clocks stop independently. Jev’s choice stays hidden until both racers finish.
 
-The [archived tournament](data/league.json) contains four seeded series of five rounds, including probabilities, positions, parents, usage, and timings. Jev scored 20/20 on the separate icons and 18/20 on the grids. Both misses were in generation five. The game opens on series 02 so the first rematch is winnable. Pick another series to try new boards. This is a small demonstration on selected shapes. The two input formats also differ in scale and wording.
+The [archived tournament](data/league.json) contains four seeded series of five rounds, including probabilities, positions, parents, usage, and timings. Jev scored 20/20 on the separate icons and 18/20 on the grids. Both misses were in generation five. The game starts on series 02 to show a generation-five error. The [eight extra series](data/races.json) add 40 new boards generated by branching from the archived parents. Jev picked correctly on 53 of 60 grids in total. Pick another series to try new boards. This is a small demonstration on selected shapes. The two input formats also differ in scale and wording.
+
+## Recorded costs
+
+The 104 archived OpenRouter calls cost $0.017370276 in total. The two original hunt calls cost $0.000251874, and the two Fourier-assisted calls cost $0.000128646. There is no per-play model cost. Run `npm run costs` to total the saved usage records.
 
 ## Reproduce and test
 
 ```sh
 npm test
+node benchmark.js
 npm run verify
 npm run film
 ```
@@ -49,13 +55,14 @@ npm run arena
 For live runs, set `OPENROUTER_API_KEY` in the shell environment. These calls use [Jev through OpenRouter’s Decisions API](https://openrouter.ai/docs/guides/community/multimodal-decisions) and consume credits.
 
 ```sh
-npm run hunt -- --live
+npm run hunt -- --fourier --live
 npm run evolve -- --live
 npm run arena -- --live --trained
+npm run arena -- --extra --live
 npm run build
 ```
 
-Hunt makes two calls and saves a timestamped report in `runs/`. The site uses the archived `result.json`. Evolve makes 40 calls, writing four completed series to `runs/training.json`. Arena makes 20 calls and replaces `data/league.json` after every request succeeds. Omit `--trained` to rescore the existing boards. A new model run can change the rankings, results and difficulty. The recorded counts, default series and browser test expectations describe the bundled release.
+Hunt makes two calls and saves a timestamped report in `runs/`. The site uses the archived `data/fourier.json`. Omit `--fourier` for the original ten-crop hunt. Evolve makes 40 calls, writing four completed series to `runs/training.json`. Arena makes 20 calls and replaces `data/league.json` after every request succeeds. The extra race command scores 40 new grids and replaces `data/races.json`. Omit `--trained` to rescore the existing boards. A new model run can change the rankings, results and difficulty. The recorded counts, default series and browser test expectations describe the bundled release.
 
 ## Credits
 

@@ -9,11 +9,13 @@
     "evolve": "node evolve.js",
     "arena": "node arena.js",
     "verify": "node tools/verify.js",
-    "film": "node tools/film.js"
+    "film": "node tools/film.js",
+    "costs": "node tools/costs.js"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",
     "@fontsource/ibm-plex-mono": "^5.3.2",
+    "fft.js": "^4.0.4",
     "sharp": "^0.35.6"
   },
   "devDependencies": {

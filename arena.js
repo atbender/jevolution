@@ -1,11 +1,15 @@
 import sharp from 'sharp'
 import { readFile, writeFile } from 'node:fs/promises'
 import { glyph } from './web/glyph.js'
+import { raceSeries } from './evolution.js'
 import { decide } from './jev.js'
 
 const key = process.env.OPENROUTER_API_KEY
 const input = process.argv.includes('--trained') ? 'runs/training.json' : 'data/league.json'
-const leagues = JSON.parse(await readFile(input, 'utf8'))
+const base = JSON.parse(await readFile(input, 'utf8'))
+const extra = process.argv.includes('--extra')
+const leagues = extra ? raceSeries(base) : base
+const output = extra ? 'data/races.json' : 'data/league.json'
 function asset(png) {
   return { type: 'image', format: 'png', data_base64: png.toString('base64') }
 }
@@ -53,7 +57,11 @@ for (const league of leagues) {
       },
     }
     if (!process.argv.includes('--live')) {
-      console.log('Prepared grid offline. --live scores all boards via OpenRouter.')
+      console.log(
+        'Prepared grid offline. --live scores',
+        leagues.length * 5,
+        'boards via OpenRouter.',
+      )
       process.exit(0)
     }
     if (!key) throw new Error('Set OPENROUTER_API_KEY')
@@ -67,4 +75,4 @@ for (const league of leagues) {
     )
   }
 }
-await writeFile('data/league.json', JSON.stringify(leagues, null, 2))
+await writeFile(output, JSON.stringify(leagues, null, 2))

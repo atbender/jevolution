@@ -41,3 +41,46 @@ export function glyph(bits = 0, color = 'currentColor') {
     '"/></svg>'
   )
 }
+
+// Separate SVG strokes let us draw and erase the actual mutated edges.
+export function edgeDrawing(from, mixed, child, split, progress) {
+  const outline = pathFor(0).split('Z')[0] + 'Z'
+  const paths = edges.map(([a, b], i) => {
+    const bit = 1 << i
+    const present = (gene) => Number(i < original.length !== Boolean(gene & bit))
+    const start = present(from),
+      crossed = present(mixed),
+      end = present(child)
+    const lerp = (lo, hi, u) => lo + (hi - lo) * Math.min(1, Math.max(0, u))
+    const length =
+      progress < 0.5
+        ? lerp(start, crossed, progress * 2)
+        : lerp(crossed, end, (progress - 0.5) * 2.8 - i * 0.018)
+    const d = 'M' + points[a] + 'L' + points[b]
+    const changed = crossed !== end
+    const color = progress > 0.5 && changed ? '#fff' : split & bit ? '#ff3184' : '#ff98c8'
+    const ghost =
+      changed && !end && progress > 0.55
+        ? '<path d="' +
+          d +
+          '" stroke="#ffabbd" stroke-dasharray="6 8" stroke-width="6" opacity=".7"/>'
+        : ''
+    return (
+      ghost +
+      '<path d="' +
+      d +
+      '" stroke="' +
+      color +
+      '" pathLength="1" stroke-dasharray="' +
+      length +
+      ' 2"/>'
+    )
+  })
+  return (
+    '<svg viewBox="40 40 320 320" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="19"><path d="' +
+    outline +
+    '"/>' +
+    paths.join('') +
+    '</svg>'
+  )
+}

@@ -1,9 +1,13 @@
 import { icon } from './icons.js'
-import { glyph } from './glyph.js'
+import { lineage } from './lineage.js'
+import { glyph, edgeDrawing } from './glyph.js'
 import { sculpture } from './art.js'
 import { changes } from '../evolution.js'
 import leagues from '../data/league.json'
-import hunt from '../result.json'
+import extra from '../data/races.json'
+import { scoreRound, summarize, seconds } from './race.js'
+import hunt from '../data/fourier.json'
+import { showSpectrum, spectrumFrame } from './frequency.js'
 
 const $ = (s) => document.querySelector(s)
 const stage = $('#stage'),
@@ -27,17 +31,28 @@ let current = 'home',
   sound = false,
   audio,
   timer
+const tracks = [...leagues, ...extra]
+let track = series
 const allGames = leagues.flatMap((l) => l.generations)
-const hits = (mode) => allGames.filter((g) => g.board[g[mode].index] === 0).length
+const grids = tracks.flatMap((t) => t.generations)
+const hits = (mode) =>
+  (mode === 'arena' ? grids : allGames).filter((g) => g.board[g[mode].index] === 0).length
 const getSeries = () => leagues[series].generations
 const labels = ['hunt', 'evolve', 'play']
 $('nav').innerHTML = labels
-  .map((v) => '<button data-go="' + v + '">' + icon(v) + title(v) + '</button>')
+  .map(
+    (v) =>
+      '<button data-go="' +
+      v +
+      '">' +
+      icon(v === 'play' ? 'timer' : v) +
+      (v === 'play' ? 'Race' : title(v)) +
+      '</button>',
+  )
   .join('')
 $('#info').innerHTML = icon('info')
 $('#sound').innerHTML = icon('off')
 $('#byline').innerHTML = glyph() + '<span>Powered by <b>Jev 1.14</b></span>'
-$('#source').href = SOURCE_ZIP
 $('#source').innerHTML = icon('code') + 'Source code' + icon('arrow')
 function tone(freq = 530, len = 0.12, offset = 0) {
   if (!sound || !window.AudioContext) return
@@ -66,17 +81,17 @@ function about() {
     '</button>' +
     tag('Behind Jevolution') +
     '<h2>How it works</h2>' +
-    '<h3>01 &nbsp; Hunt</h3><p>Code filters the original puzzle by counting enclosed spaces. Jev compares ten finalists with the TypeSafe mark, then checks them again in reverse order.</p>' +
+    '<h3>01 &nbsp; Hunt</h3><p>Count enclosed spaces, then use a Fourier transform to rank the ten surviving shapes. Jev picks from four finalists in both orders.</p>' +
     '<h3>02 &nbsp; Evolve</h3><p>We alter lines in the mark. Jev picks the closest fake from eight. The top three by probability pass on their traits. Five generations, four independent series.</p>' +
-    '<h3>03 &nbsp; Play</h3><p>Find the original in each grid. One point per correct pick. Time tracks your personal best. Ties stand. Jev played these same grids through OpenRouter and scored ' +
+    '<h3>03 &nbsp; Race</h3><p>First correct pick wins a point. One guess each. Two misses or identical correct times earn no points. Your clock runs from grid reveal to selection. Jev’s clock replays the recorded OpenRouter round trip, including network latency. Jev scored ' +
     hits('arena') +
     '/' +
-    allGames.length +
-    '. It scored ' +
+    grids.length +
+    ' on grids. It scored ' +
     hits('game') +
     '/' +
     allGames.length +
-    ' when shown separate icons.</p>' +
+    ' when shown separate icons in the four original series.</p>' +
     '<p>All decisions are recorded. Replays are paced for viewing. No live API calls or tracking.</p><a class="link" href="https://x.com/prodnotgod/status/2132626327610278035" target="_blank" rel="noopener">Original challenge ' +
     icon('arrow') +
     '</a>'
@@ -98,10 +113,11 @@ document.addEventListener('click', (e) => {
   tone(490, 0.06)
   if (btn.dataset.go) navigate(btn.dataset.go)
   else if (btn.dataset.do === 'close') dialog.close()
-  else handlers[btn.dataset.do]?.(btn)
+  else handlers[btn.dataset.do]?.(btn, e)
 })
 function navigate(name) {
-  if (!labels.includes(name)) name = 'home'
+  if (name === 'play' && current === 'evolve') track = series
+  if (!labels.includes(name) && !/^play-[0-9]{2}$/.test(name)) name = 'home'
   if (location.hash !== '#' + name) {
     try {
       history.pushState(null, '', '#' + name)
@@ -110,9 +126,9 @@ function navigate(name) {
   show(name)
 }
 function show(name) {
-  const linked = name.match(/^play-0([1-4])$/)
-  if (linked) {
-    series = Number(linked[1]) - 1
+  const linked = name.match(/^play-([0-9]{2})$/)
+  if (linked && +linked[1] > 0 && +linked[1] <= tracks.length) {
+    track = Number(linked[1]) - 1
     name = 'play'
   }
   cleanup()
@@ -134,10 +150,10 @@ function home() {
     '<section class="home enter"><div class="hero-copy">' +
     tag('Human vs. AI') +
     '<h1>Can you <br>beat <em>Jev?</em></h1>' +
-    '<p>Jev found one hidden logo. Now it’s evolving lookalikes to fool itself. Can you spot the real one?</p>' +
+    '<p>Jev found the hidden logo, then helped breed fakes that fooled it. Can you spot the original faster?</p>' +
     '<div class="actions">' +
     route('Start the hunt', 'hunt') +
-    route('Play now', 'play', 'play', 'secondary') +
+    route('Race Jev', 'play', 'timer', 'secondary') +
     '</div></div>' +
     '<div class="art" aria-hidden="true"><canvas></canvas></div></section>'
   cleanup = sculpture($('.art canvas'), still)
@@ -157,7 +173,7 @@ function runHunt() {
   const canvas = $('.field canvas'),
     ctx = canvas.getContext('2d'),
     img = new Image()
-  const total = 9,
+  const total = 13,
     slider = $('.player input'),
     btn = $('[data-do=toggle]')
   img.src = PUZZLE
@@ -179,7 +195,8 @@ function runHunt() {
     dead = false
   const messages = [
     'First, separate the pink shapes from the background of the original puzzle.',
-    'Count the spaces enclosed by each shape. Only ten look enough like the TypeSafe mark to move on.',
+    'Counting enclosed spaces cuts 1,542 shapes down to ten. Now compare their frequency patterns.',
+    'A Fourier transform turns each shape into a map of repeating patterns. The four closest maps advance.',
     'Jev compares the finalists with the reference. We reverse their order and ask again.',
     'Both passes picked the same 21 × 28 pixel mark. Now let’s make it harder.',
   ]
@@ -189,33 +206,44 @@ function runHunt() {
   }
   const paint = () => {
     if (!ready) return
-    const next = elapsed < 2.4 ? 0 : elapsed < 4.3 ? 1 : elapsed < 6.6 ? 2 : 3
+    const next = elapsed < 2.4 ? 0 : elapsed < 4.3 ? 1 : elapsed < 8.3 ? 2 : elapsed < 10.6 ? 3 : 4
     if (next !== phase) {
       phase = next
       tone(300 + phase * 180)
-      $('#phase').textContent = ['Scan', 'Filter', 'Compare', 'Match found'][phase]
+      $('#phase').textContent = [
+        'Scan',
+        'Shape filter',
+        'Fourier spectrum',
+        'Jev compares',
+        'Match found',
+      ][phase]
       $('#narrate').textContent = messages[phase]
       $('#reading').innerHTML = [
         metric('Regions', '1,542') + metric('Target', glyph()),
-        metric('Finalists', 10) + metric('Regions', '1,542'),
+        metric('Survivors', 10) + metric('Regions', '1,542'),
+        metric('Spectrum', '32 × 32') + metric('Finalists', 4),
         metric('Pass 01', first.choice) + metric('Pass 02', second.choice),
         metric('Probability', pct(first.probabilities[first.choice])) +
           metric('Center', Math.round(x) + ', ' + Math.round(y)),
       ][phase]
       $('#forward').innerHTML =
-        phase === 3
+        (phase === 4
           ? route('Evolve the fakes', 'evolve')
-          : action('Skip to match', 'finish', 'go', 'secondary')
+          : action('Skip to match', 'finish', 'go', 'secondary')) +
+        action('Fourier lab', 'scope', 'hunt', 'secondary')
     }
     const w = canvas.width,
       h = canvas.height
     ctx.fillStyle = '#08060a'
     ctx.fillRect(0, 0, w, h)
     if (phase === 2) {
-      const u = (elapsed - 4.3) / 2.3
+      const u = (elapsed - 4.3) / 4
+      spectrumFrame(ctx, Math.max(0, Math.ceil((0.75 - u) * 12)), Math.min(1, u * 5))
+    } else if (phase === 3) {
+      const u = (elapsed - 8.3) / 2.3
       for (let i = 0; i < crops.length; i++) {
-        const xx = (i % 5) * 311 + 94,
-          yy = Math.floor(i / 5) * 360 + 140
+        const xx = i * 397 + 111,
+          yy = 300
         const win = i === first.index && u > 0.44
         ctx.strokeStyle = win ? '#ff3184' : '#37323c'
         ctx.lineWidth = win ? 6 : 2
@@ -232,7 +260,7 @@ function runHunt() {
         ctx.globalAlpha = 1
       }
     } else {
-      const z = Math.min(1, Math.max(0, (elapsed - 6.6) / 1.9))
+      const z = Math.min(1, Math.max(0, (elapsed - 10.6) / 1.9))
       const zoom = 1 + 10 * (z * z * (3 - 2 * z))
       ctx.save()
       ctx.translate(w / 2 + (x - w / 2) / zoom, h / 2 + (y - h / 2) / zoom)
@@ -248,7 +276,7 @@ function runHunt() {
       } else {
         ctx.fillStyle = '#08060ad9'
         ctx.fillRect(0, 0, w, h)
-        const boxes = phase === 3 ? [hunt.match] : first.boxes
+        const boxes = phase === 4 ? [hunt.match] : FILTERED_BOXES
         for (const b of boxes) {
           const xx = b.left - 4,
             yy = b.top - 4,
@@ -256,7 +284,7 @@ function runHunt() {
             bh = b.height + 8
           ctx.drawImage(img, xx, yy, bw, bh, xx, yy, bw, bh)
           ctx.strokeStyle = '#fff'
-          ctx.lineWidth = phase === 3 ? 3 / zoom : 2.4
+          ctx.lineWidth = phase === 4 ? 3 / zoom : 2.4
           ctx.strokeRect(xx - 2, yy - 2, bw + 4, bh + 4)
         }
       }
@@ -264,7 +292,7 @@ function runHunt() {
     }
     slider.value = Math.round((1000 * elapsed) / total)
     slider.style.setProperty('--filled', slider.value / 10 + '%')
-    $('#clock').textContent = '0:' + pad(Math.floor(elapsed)) + ' / 0:09'
+    $('#clock').textContent = '0:' + pad(Math.floor(elapsed)) + ' / 0:13'
   }
   function tick(time) {
     if (dead) return
@@ -286,6 +314,10 @@ function runHunt() {
     paint()
   }
   handlers.finish = () => seek(total)
+  handlers.scope = () => {
+    seek(elapsed)
+    showSpectrum(dialog)
+  }
   handlers.toggle = () => {
     if (elapsed >= total) elapsed = 0
     playing = !playing
@@ -307,338 +339,436 @@ function runHunt() {
 }
 
 function evolve() {
+  const duration = 4100
   let index = 0,
-    auto = !still,
-    interval
-  stage.innerHTML =
-    '<section class="scene enter"><div class="copy">' +
-    tag('02 / Evolve') +
-    '<h2>Breed better <br><em>fakes.</em></h2><p>Jev picks the closest lookalikes. Their lines get mixed and mutated to create the next generation.</p>' +
-    '<div class="readings" id="reading"></div><div class="actions">' +
-    route('Challenge Jev', 'play') +
-    '</div></div>' +
-    '<div class="lab evolution"><div class="lab-head"><span><i class="light"></i> Evolution replay</span><select id="series" aria-label="Series">' +
-    leagues.map((l, i) => '<option value="' + i + '">Series ' + pad(i + 1) + '</option>').join('') +
-    '</select></div>' +
-    '<div id="population"></div><div id="trend" class="legend"></div><div class="player"><button data-do="toggle" class="round"></button><div class="steps"></div>' +
-    '<button class="round" data-do="prev" aria-label="Previous generation">' +
-    icon('prev') +
-    '</button><button class="round" data-do="next" aria-label="Next generation">' +
-    icon('next') +
-    '</button></div></div></section>'
-  const picker = $('#series')
+    elapsed = 0,
+    playing = !still,
+    last = performance.now(),
+    frame,
+    final = false,
+    story
+  stage.innerHTML = `<section class="scene enter labscene"><div class="copy">
+    ${tag('02 / Evolve')}<h2 id="storyTitle"></h2><p id="storyText"></p>
+    <div class="plot"><small>Jev’s probability for the real logo</small><div id="bars"></div></div>
+    <div class="actions">${route('Race Jev', 'play', 'timer')}<span id="reveal"></span></div></div>
+    <div class="lab evolution"><div class="lab-head"><span><i class="light"></i><b id="generation"></b></span><select id="series" aria-label="Series">${leagues.map((_, i) => '<option value="' + i + '">Series ' + pad(i + 1) + '</option>').join('')}</select></div>
+    <div id="family"></div><div id="population"></div>
+    <div class="player"><button data-do="toggle" class="round"></button><div class="steps"></div>
+    <button class="round" data-do="prev" aria-label="Previous generation">${icon('prev')}</button><button class="round" data-do="next" aria-label="Next generation">${icon('next')}</button></div></div></section>`
+  const picker = $('#series'),
+    toggle = $('[data-do=toggle]')
   picker.value = series
-  const toggle = $('[data-do=toggle]')
-  function paint() {
-    const a = getSeries(),
-      g = a[index],
-      winner = g.fitness.index
-    const fake = g.pool[winner]
-    const diff = changes(fake)
-    const probability = g.arena.probabilities[letter(g.board.indexOf(0))]
-    $('#reading').innerHTML =
-      metric('Generation', pad(index + 1) + ' / 05') +
-      metric('Best fake', diff + ' edit' + (diff === 1 ? '' : 's'))
-    $('#trend').innerHTML =
-      '<span>Probability Jev assigned the original on this grid</span><b>' +
-      pct(probability) +
-      '</b>'
-    $('#population').innerHTML =
-      '<div class="genes">' +
-      g.pool
-        .map(
-          (gene, i) =>
-            '<button data-do="inspect" data-gene="' +
-            i +
-            '" class="gene ' +
-            (i === winner ? 'winner' : '') +
-            '" aria-label="Inspect fake ' +
-            letter(i) +
-            '">' +
-            glyph(gene) +
-            '<small>' +
-            letter(i) +
-            ' &nbsp; ' +
-            pct(g.fitness.probabilities[letter(i)]) +
-            '</small></button>',
-        )
-        .join('') +
-      '</div><div class="legend"><span>Jev’s top pick &nbsp;<b>' +
-      letter(winner) +
-      '</b></span><span>Tap a fake to compare</span></div>'
-    $('.steps').innerHTML = a
+  function controls() {
+    $('.steps').innerHTML = getSeries()
       .map(
         (_, i) =>
-          '<button data-do="step" aria-label="Generation ' +
-          (i + 1) +
-          '" data-index="' +
-          i +
-          '" ' +
-          (i === index ? 'aria-current="step"' : '') +
-          '>' +
-          pad(i + 1) +
-          '</button>',
+          `<button data-do="step" aria-label="Generation ${i + 1}" data-index="${i}" ${i === index ? 'aria-current="step"' : ''}>${pad(i + 1)}</button>`,
       )
       .join('')
     $('[data-do=prev]').disabled = index === 0
-    $('[data-do=next]').disabled = index === a.length - 1
-    toggle.innerHTML = icon(auto ? 'pause' : index === 4 ? 'replay' : 'start')
+    $('[data-do=next]').disabled = final
+    toggle.innerHTML = icon(playing ? 'pause' : final ? 'replay' : 'start')
     toggle.setAttribute(
       'aria-label',
-      auto ? 'Pause evolution' : index === 4 ? 'Replay evolution' : 'Resume evolution',
+      playing ? 'Pause evolution' : final ? 'Replay evolution' : 'Resume evolution',
     )
+    $('.evolution').classList.toggle('paused', !playing)
   }
-  function set(n, run = false) {
-    clearInterval(interval)
-    index = n
-    auto = run && n < 4
-    if (auto)
-      interval = setInterval(() => {
-        tone(405 + 60 * index)
-        set(index + 1, true)
-      }, 2100)
-    paint()
-  }
-  picker.onchange = () => {
-    series = Number(picker.value)
-    set(0, !still)
-  }
-  handlers.toggle = () => set(index === 4 ? 0 : index, !auto)
-  handlers.next = () => set(index + 1)
-  handlers.prev = () => set(index - 1)
-  handlers.step = (b) => set(+b.dataset.index)
-  handlers.inspect = (b) => {
-    const i = +b.dataset.gene,
-      g = getSeries()[index],
-      gene = g.pool[i]
-    set(index)
-    dialog.innerHTML =
-      '<button class="round close" data-do="close" aria-label="Close">' +
-      icon('close') +
-      '</button>' +
-      tag('Generation ' + pad(index + 1)) +
-      '<h2>Fake ' +
-      letter(i) +
-      '</h2><div class="comparison"><div>' +
-      glyph() +
-      'Original</div><div>' +
-      glyph(gene) +
-      'Fake ' +
-      letter(i) +
-      '</div></div>' +
-      '<p>' +
-      changes(gene) +
-      ' line ' +
-      (changes(gene) === 1 ? 'change' : 'changes') +
-      '. Jev gave this variant a ' +
-      pct(g.fitness.probabilities[letter(i)]) +
-      ' chance of being the closest lookalike among eight fakes.</p>'
+  function inspect(gene, label, probability) {
+    playing = false
+    controls()
+    const n = changes(gene)
+    dialog.innerHTML = `<button class="round close" data-do="close" aria-label="Close">${icon('close')}</button>
+    ${tag('Generation ' + pad(index + 1))}<h2>${label}</h2>
+    <div class="comparison"><div>${glyph()}Original</div><div>${edgeDrawing(0, 0, gene, -1, 1)}Fake</div></div>
+    <p>${n} line ${n === 1 ? 'change' : 'changes'}. White strokes are additions. Dashes mark missing lines.</p>
+    <p>${probability}</p>`
     dialog.showModal()
   }
-  set(0, auto)
-  cleanup = () => clearInterval(interval)
+  function drawStep() {
+    const list = getSeries(),
+      g = list[index],
+      row = story[index]
+    const answer = g.board.indexOf(0),
+      pick = g.arena.index,
+      miss = answer !== pick
+    const p = (i) => pct(g.arena.probabilities[letter(i)])
+    const parentName = (n) => iName(list[index - 1].pool.indexOf(n))
+    function iName(i) {
+      return 'Fake ' + letter(i)
+    }
+    const unique = [...new Set(row.from)]
+    const copy =
+      index === 0
+        ? [
+            'Make eight <em>fakes.</em>',
+            'We change five lines in each copy. Jev ranks the eight lookalikes. The top three become parents.',
+          ]
+        : row.carried
+          ? [
+              'Keep the <em>survivors.</em>',
+              'The two highest-ranked fakes survive unchanged. This one stays in the running while six others mutate.',
+            ]
+          : unique.length === 1
+            ? [
+                'Mutate <em>one line.</em>',
+                'Both parents are the same fake. Watch one line change, then Jev judges the new batch.',
+              ]
+            : [
+                'Mix their <em>lines.</em>',
+                'Two parents pass on different lines. One more line changes in the offspring. Jev ranks the new fakes.',
+              ]
+    $('#storyTitle').innerHTML = final
+      ? miss
+        ? 'Jev picked <em>a fake.</em>'
+        : 'Jev got <em>it right.</em>'
+      : copy[0]
+    $('#storyText').textContent = final
+      ? miss
+        ? 'Jev gave fake ' +
+          letter(pick) +
+          ' a ' +
+          p(pick) +
+          ' chance, ahead of the original at ' +
+          p(answer) +
+          '. Compare the two to see what fooled it.'
+        : 'Jev chose ' +
+          letter(answer) +
+          ' at ' +
+          p(answer) +
+          '. Try series 02 or 04 to see a fake win.'
+      : copy[1]
+    $('#generation').textContent = final ? 'Final grid' : 'Generation ' + pad(index + 1) + ' / 05'
+    $('#bars').innerHTML = list
+      .map((item, i) => {
+        const v = item.arena.probabilities[letter(item.board.indexOf(0))]
+        return `<div class="bar ${i === index ? 'active' : ''}"><span>${i <= index ? pct(v) : '·'}</span><i style="--height:${i <= index ? pct(v) : '0%'}"></i><small>G${i + 1}</small></div>`
+      })
+      .join('')
+    $('#reveal').innerHTML = final
+      ? action('Replay', 'restart', 'replay', 'secondary')
+      : action('Final grid', 'final', 'go', 'secondary')
+    const family = $('#family')
+    if (final) {
+      family.innerHTML =
+        '<div class="lastGrid">' +
+        g.board
+          .map(
+            (gene, i) =>
+              `<div class="${i === answer ? 'trueMark' : i === pick ? 'falseMark' : ''}">${glyph(gene)}<small>${letter(i)}</small>${i === pick || i === answer ? '<b>' + (i === answer ? (miss ? 'Original' : 'Jev ✓') : 'Jev ×') + '</b>' : ''}</div>`,
+          )
+          .join('') +
+        '</div>'
+      $('#population').innerHTML =
+        `<button class="compareLink" data-do="compare">${icon('hunt')} Compare ${miss ? 'Jev’s pick' : 'the closest fake'} with the original</button>`
+      handlers.compare = () => {
+        const fake = miss ? pick : g.board.indexOf(g.pool[g.fitness.index])
+        inspect(
+          g.board[fake],
+          'Grid ' + letter(fake),
+          'On this grid, Jev gave the fake ' + p(fake) + ' and the original ' + p(answer) + '.',
+        )
+      }
+    } else {
+      family.innerHTML = `<div class="pedigree"><div class="parents">${unique.map((n) => `<div>${glyph(n)}<small>${index ? parentName(n) : 'Original'}</small></div>`).join('')}</div>
+        <svg class="paths" viewBox="0 0 160 200" preserveAspectRatio="none" fill="none">${unique.map((_, i) => `<path d="M0 ${unique.length === 1 ? 100 : i ? 150 : 50} C80 ${unique.length === 1 ? 100 : i ? 150 : 50},65 100,160 100" stroke="${i ? '#ff98c8' : '#ff3184'}" stroke-width="2"/>`).join('')}</svg>
+        <div class="offspring"><div id="child"></div><small>${iName(g.pool.indexOf(row.child))} · ${changes(row.child)} ${changes(row.child) === 1 ? 'edit' : 'edits'}</small></div></div>
+        <div class="legend"><span id="process"></span><span>Jev’s top pick &nbsp;<b>${letter(g.fitness.index)}</b></span></div>`
+      $('#population').innerHTML =
+        '<div class="offspringList">' +
+        g.pool
+          .map(
+            (gene, i) =>
+              `<button data-do="inspect" data-gene="${i}" class="${gene === row.child ? 'focusGene' : ''}" aria-label="Compare fake ${letter(i)} with original">${glyph(gene)}<small>${letter(i)}</small></button>`,
+          )
+          .join('') +
+        '</div>'
+    }
+    controls()
+    drawFrame()
+  }
+  let lastProgress = -1
+  function drawFrame() {
+    if (final) return
+    const row = story[index]
+    const u = still ? 1 : Math.min(1, Math.max(0, (elapsed - 300) / 2550))
+    const progress = index === 0 ? 0.5 + u * 0.5 : u
+    if (lastProgress === progress && $('#child svg')) return
+    lastProgress = progress
+    $('#child').innerHTML = edgeDrawing(row.from[0], row.mixed, row.child, row.split, progress)
+    $('#process').textContent = row.carried
+      ? 'Kept unchanged'
+      : u >= 1
+        ? 'Tap a fake to inspect'
+        : index && u < 0.5
+          ? 'Combining parent lines'
+          : 'Changing lines'
+  }
+  function go(n, run = false) {
+    final = n >= 5
+    index = Math.min(n, 4)
+    playing = run && !final
+    elapsed = run ? 0 : duration * 0.78
+    last = performance.now()
+    drawStep()
+  }
+  function tick(now) {
+    if (playing && !document.hidden) {
+      elapsed += Math.min(100, Math.max(0, now - last))
+      if (elapsed >= duration) {
+        go(index + 1, true)
+        tone(final ? 910 : 380 + index * 75)
+      } else drawFrame()
+    }
+    last = now
+    frame = requestAnimationFrame(tick)
+  }
+  function start() {
+    story = lineage(leagues[series])
+    go(0, !still)
+  }
+  picker.onchange = () => {
+    series = +picker.value
+    start()
+  }
+  handlers.restart = () => go(0, true)
+  handlers.final = () => go(5)
+  handlers.toggle = () => {
+    if (final) return go(0, true)
+    playing = !playing
+    last = performance.now()
+    controls()
+  }
+  handlers.next = () => go(index + 1)
+  handlers.prev = () => go(final ? 4 : index - 1)
+  handlers.step = (b) => go(+b.dataset.index)
+  handlers.inspect = (b) => {
+    const i = +b.dataset.gene,
+      g = getSeries()[index]
+    inspect(
+      g.pool[i],
+      'Fake ' + letter(i),
+      'Jev assigned it ' +
+        pct(g.fitness.probabilities[letter(i)]) +
+        ' in the choice among eight fakes.',
+    )
+  }
+  start()
+  frame = requestAnimationFrame(tick)
+  cleanup = () => cancelAnimationFrame(frame)
 }
 
 function play() {
-  let index = 0,
-    answers = [],
-    started = 0,
-    anim,
-    locked = true,
-    deck = getSeries()
-  const stop = () => cancelAnimationFrame(anim)
+  const answers = []
+  let frame, deck
+  const stop = () => cancelAnimationFrame(frame)
   cleanup = stop
   function intro() {
-    stage.innerHTML =
-      '<section class="scene enter"><div class="copy">' +
-      tag('03 / Play') +
-      '<h2>You vs. <em>Jev</em></h2><p>Find the original in five grids. You and Jev get one point per correct pick. Accuracy wins.</p>' +
-      '<div class="readings">' +
-      metric('Rounds', '05') +
-      metric('Series', pad(series + 1)) +
-      '</div><div class="actions">' +
-      action('Start game', 'begin', 'start') +
-      action('Switch series', 'switch', 'replay', 'secondary') +
-      '</div></div>' +
-      '<div class="lab ref"><div class="lab-head"><span><i class="light"></i> Memorize the original</span><span>TypeSafe</span></div><div class="mark">' +
-      glyph() +
-      '</div>' +
-      '<div class="legend"><span>Reference stays visible</span><span>Jev plays from replay</span></div></div></section>'
+    deck = tracks[track].generations
+    stage.innerHTML = `<section class="scene enter"><div class="copy">
+      ${tag('03 / Race')}<h2>Race <em>Jev.</em></h2>
+      <p>Find the real logo first to win the round. One guess each. If Jev finishes first, keep looking to compare times.</p>
+      <div class="readings">${metric('Rounds', pad(deck.length))}
+      <label class="metric"><small>Series</small><select id="track" aria-label="Race series">${tracks.map((_, i) => '<option value="' + i + '">' + pad(i + 1) + ' / ' + pad(tracks.length) + '</option>').join('')}</select></label></div>
+      <div class="actions">${action('Start race', 'begin', 'start')}${action('Switch series', 'switch', 'replay', 'secondary')}</div></div>
+      <div class="lab ref"><div class="lab-head"><span><i class="light"></i> Remember this mark</span><span>TypeSafe</span></div><div class="mark">${glyph()}</div>
+      <div class="legend"><span>${grids.length} grids</span><span>Jev uses recorded response times</span></div></div></section>`
+    $('#track').value = track
+    $('#track').onchange = (e) => selectTrack(+e.target.value)
   }
+  function selectTrack(n) {
+    track = n
+    try {
+      history.replaceState(null, '', '#play-' + pad(track + 1))
+    } catch {}
+    intro()
+  }
+  const lane = (id, label) =>
+    `<div class="lane" id="${id}"><div><b>${label}</b><small>Ready</small></div><strong>0.000 s</strong></div>`
   function round() {
     stop()
-    locked = false
-    const g = deck[index],
-      jev = g.arena.index,
-      answer = g.board.indexOf(0)
-    stage.innerHTML =
-      '<section class="scene game"><div class="copy">' +
-      tag('Round ' + pad(index + 1) + ' / 05') +
-      '<h2 id="verdict" aria-live="polite">Find the <em>real one.</em></h2><div class="reference">' +
-      glyph() +
-      '<div><small>Reference</small><p id="outcome">Match every line.</p></div></div>' +
-      '<div class="readings" id="scores"></div><div class="actions" id="next"></div></div>' +
-      '<div class="lab"><div class="lab-head"><span><i class="light"></i> Generation ' +
-      pad(index + 1) +
-      '</span><span id="elapsed">0.00 s</span></div>' +
-      '<div class="board">' +
-      g.board
-        .map(
-          (gene, i) =>
-            '<button class="tile" aria-label="Select ' +
-            letter(i) +
-            '" data-do="pick" data-index="' +
-            i +
-            '">' +
-            glyph(gene) +
-            '<small>' +
-            letter(i) +
-            '</small></button>',
+    const index = answers.length,
+      g = deck[index],
+      aiMs = g.arena.elapsedMs
+    const aiRight = g.board[g.arena.index] === 0
+    let start,
+      choice,
+      jevDone = false,
+      selectedMs
+    handlers.continue = null
+    stage.innerHTML = `<section class="scene game"><div class="copy">
+      ${tag('Round ' + pad(index + 1) + ' / ' + pad(deck.length))}
+      <h2 id="verdict" aria-live="polite">Get ready.</h2>
+      <div class="reference">${glyph()}<div><small>Reference</small><p id="outcome">Watch for the lights.</p></div></div>
+      <div class="lanes">${lane('human', 'You')}${lane('model', 'Jev')}</div>
+      <div class="actions" id="next"></div></div>
+      <div class="lab"><div class="lab-head"><span><i class="light"></i> Series ${pad(track + 1)}</span><span id="points"></span></div>
+      <div class="board ready"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+      ${g.board.map((gene, i) => `<button disabled class="tile" aria-label="Select ${letter(i)}" data-do="pick" data-index="${i}">${glyph(gene)}<small>${letter(i)}</small></button>`).join('')}</div></div></section>`
+    const board = $('.board'),
+      tiles = [...board.querySelectorAll('.tile')]
+    const human = $('#human strong'),
+      model = $('#model strong')
+    const announce = (title, detail) => {
+      $('#verdict').textContent = title
+      $('#outcome').textContent = detail
+    }
+    function scoreboard(early = 0) {
+      const [u, j] = summarize(answers)
+      $('#points').textContent = 'You ' + u.wins + '  /  ' + (j.wins + early) + ' Jev'
+    }
+    function mark(id, ok) {
+      $(id + ' small').textContent = ok ? 'Found' : 'Miss'
+      $(id).classList.add(ok ? 'found' : 'miss')
+    }
+    function jevFinish() {
+      jevDone = true
+      model.textContent = seconds(aiMs)
+      mark('#model', aiRight)
+      if (choice === undefined) {
+        tone(aiRight ? 720 : 210, 0.15)
+        if (aiRight) scoreboard(1)
+        announce(
+          aiRight ? 'Jev found it!' : 'Jev missed!',
+          aiRight ? 'Keep looking. Your clock is still running.' : 'You can still win this round.',
         )
-        .join('') +
-      '</div></div></section>'
-    const scores = () => {
-      $('#scores').innerHTML =
-        metric('You', pad(answers.filter((a) => a.you).length)) +
-        metric('Jev', pad(answers.filter((a) => a.ai).length))
+      }
     }
-    scores()
-    started = performance.now()
-    function tick(now) {
-      $('#elapsed').textContent = (Math.max(0, now - started) / 1000).toFixed(2) + ' s'
-      anim = requestAnimationFrame(tick)
-    }
-    anim = requestAnimationFrame(tick)
-    handlers.pick = (b) => {
-      if (locked) return
-      locked = true
+    function settle() {
       stop()
-      const pick = +b.dataset.index,
-        you = pick === answer,
-        ai = jev === answer,
-        ms = performance.now() - started
-      answers.push({ you, ai, ms, pick, jev, answer })
-      tone(you ? 680 : 190, 0.23)
-      if (you) tone(900, 0.25, 0.12)
-      const verdict = you
-        ? ai
-          ? 'Both correct.'
-          : 'You beat Jev!'
-        : ai
-          ? 'Jev got it.'
-          : 'Both missed.'
-      $('#verdict').textContent = verdict
-      $('#elapsed').textContent = (ms / 1000).toFixed(2) + ' s'
-      $('#outcome').textContent =
-        'You chose ' +
-        letter(pick) +
-        '. Jev chose ' +
-        letter(jev) +
-        ' (' +
-        pct(g.arena.probabilities[g.arena.choice]) +
-        '). The original is ' +
-        letter(answer) +
-        '.'
-      scores()
-      document.querySelectorAll('.tile').forEach((t, i) => {
-        t.disabled = true
-        t.classList.toggle('correct', i === answer)
-        t.classList.toggle('wrong', i === pick && !you)
-        if (i === jev || i === pick)
+      const a = scoreRound(g, choice, selectedMs)
+      answers.push(a)
+      const verdict =
+        a.winner === 'you'
+          ? 'You won!'
+          : a.winner === 'ai'
+            ? 'Jev won.'
+            : a.you
+              ? 'Dead heat.'
+              : 'Both missed.'
+      const detail =
+        a.you && a.ai
+          ? a.winner
+            ? (a.winner === 'you' ? 'You were ' : 'Jev was ') +
+              seconds(Math.abs(a.ms - a.aiMs)) +
+              ' faster.'
+            : 'Same time to the millisecond.'
+          : 'You picked ' +
+            letter(a.pick) +
+            '. Jev picked ' +
+            letter(a.jev) +
+            '. Original: ' +
+            letter(a.answer) +
+            '.'
+      announce(verdict, detail)
+      scoreboard()
+      tiles.forEach((t, i) => {
+        t.classList.toggle('correct', i === a.answer)
+        t.classList.toggle('wrong', i !== a.answer && (i === choice || i === a.jev))
+        if (i === a.jev || i === choice)
           t.insertAdjacentHTML(
             'beforeend',
-            '<b>' + (i === jev && i === pick ? 'You + Jev' : i === jev ? 'Jev' : 'You') + '</b>',
+            '<b>' +
+              (i === a.jev && i === choice ? 'You + Jev' : i === a.jev ? 'Jev' : 'You') +
+              '</b>',
           )
-        if (i === answer) t.insertAdjacentHTML('beforeend', icon('check'))
+        if (i === a.answer) t.insertAdjacentHTML('beforeend', icon('check'))
       })
-      $('#next').innerHTML = action(index < 4 ? 'Next round' : 'See results', 'continue')
+      const more = answers.length < deck.length
+      $('#next').innerHTML = action(more ? 'Next round' : 'See results', 'continue')
+      handlers.continue = more ? round : finish
       $('#next button').focus({ preventScroll: true })
     }
+    scoreboard()
+    const lights = Array.from(board.querySelectorAll('.lights i'))
+    const readyTime = performance.now()
+    function tick() {
+      const now = performance.now()
+      if (start === undefined) {
+        const count = Math.floor((now - readyTime) / 300)
+        if (count < 3) {
+          lights[count].classList.add('lit')
+          frame = requestAnimationFrame(tick)
+          return
+        }
+        board.classList.remove('ready')
+        $('.lights').remove()
+        tiles.forEach((t) => (t.disabled = false))
+        announce('Go!', 'Find the exact match.')
+        $('#human small').textContent = $('#model small').textContent = 'Searching'
+        start = now
+        tone(800, 0.1)
+      }
+      const ms = Math.round(now - start)
+      if (choice === undefined) human.textContent = seconds(ms)
+      if (ms >= aiMs) {
+        if (!jevDone) jevFinish()
+        if (choice !== undefined) return settle()
+        // When only the human is searching, keep the human timer running.
+      } else model.textContent = seconds(ms)
+      frame = requestAnimationFrame(tick)
+    }
+    handlers.pick = (button, event) => {
+      if (start === undefined || choice !== undefined) return
+      choice = +button.dataset.index
+      selectedMs = Math.round(Math.max(0, event.timeStamp - start))
+      human.textContent = seconds(selectedMs)
+      const correct = g.board[choice] === 0
+      mark('#human', correct)
+      tone(correct ? 740 : 190, 0.2)
+      tiles.forEach((t) => (t.disabled = true))
+      button.classList.add('locked')
+      if (!jevDone && selectedMs >= aiMs) jevFinish()
+      if (jevDone) return settle()
+      announce(correct ? 'You found it!' : 'You missed.', 'Waiting for Jev’s pick…')
+    }
+    frame = requestAnimationFrame(tick)
   }
   function finish() {
-    const user = answers.filter((a) => a.you).length,
-      ai = answers.filter((a) => a.ai).length
-    const elapsed = answers.reduce((n, a) => n + a.ms, 0)
-    const time = (elapsed / 1000).toFixed(2)
-    const line = user > ai ? 'You beat Jev!' : user === ai ? 'It’s a draw.' : 'Jev wins.'
+    const [you, jev] = summarize(answers)
+    const line =
+      you.wins > jev.wins ? 'You beat Jev!' : you.wins === jev.wins ? 'It’s a draw.' : 'Jev wins.'
     let best
     try {
-      const key = 'jevolution-best-' + series
+      const key = 'jevolution-race-best-' + track
       best = JSON.parse(localStorage.getItem(key))
-      if (!best || best.user < user || (best.user === user && elapsed < best.elapsed)) {
-        best = { user, elapsed }
+      if (
+        !best ||
+        best.wins < you.wins ||
+        (best.wins === you.wins &&
+          (best.hits < you.hits || (best.hits === you.hits && best.total > you.total)))
+      ) {
+        best = you
         localStorage.setItem(key, JSON.stringify(best))
       }
     } catch {}
-    stage.innerHTML =
-      '<section class="scene enter"><div class="copy">' +
-      tag('Series ' + pad(series + 1) + ' complete') +
-      '<h2>' +
-      line +
-      '</h2><p>You spotted ' +
-      user +
-      ' of 5 originals in ' +
-      time +
-      ' seconds. Jev found ' +
-      ai +
-      '.</p>' +
-      '<div class="actions">' +
-      action('Play again', 'again', 'replay') +
-      action('Copy score', 'share', 'copy', 'secondary') +
-      '</div></div>' +
-      '<div class="lab scorecard"><div class="lab-head"><span>Final score</span><span>' +
-      time +
-      ' s</span></div>' +
-      '<div class="tally"><span>You <strong>' +
-      user +
-      '</strong></span><i>vs</i><span>Jev <strong>' +
-      ai +
-      '</strong></span></div>' +
-      '<div class="history"><small>Round</small>' +
-      answers.map((_, i) => '<small>' + pad(i + 1) + '</small>').join('') +
-      ['you', 'ai']
-        .map(
-          (k) =>
-            '<small>' +
-            (k === 'you' ? 'You' : 'Jev') +
-            '</small>' +
-            answers
-              .map(
-                (a) =>
-                  '<span class="' +
-                  (a[k] ? 'good' : 'bad') +
-                  '" aria-label="' +
-                  (a[k] ? 'Correct' : 'Missed') +
-                  '">' +
-                  icon(a[k] ? 'check' : 'close') +
-                  '</span>',
-              )
-              .join(''),
-        )
-        .join('') +
-      '</div>' +
-      (best
-        ? '<div class="legend">Series best &nbsp; ' +
-          best.user +
-          ' / 5 in ' +
-          (best.elapsed / 1000).toFixed(2) +
-          ' s</div>'
-        : '') +
-      '</div></section>'
+    const cell = (a, k, ms) =>
+      `<td class="${a[k] ? '' : 'bad'}">${a[k] ? seconds(ms) : 'Miss · ' + seconds(ms)}</td>`
+    stage.innerHTML = `<section class="scene enter"><div class="copy">${tag('Series ' + pad(track + 1) + ' complete')}
+      <h2>${line}</h2><p>You found ${you.hits} of ${deck.length} originals. Jev found ${jev.hits}. The first correct pick won each round.</p>
+      <div class="actions">${action('Next race', 'again', 'go')}${action('Copy score', 'share', 'copy', 'secondary')}</div></div>
+      <div class="lab scorecard"><div class="lab-head"><span>Rounds won</span><span>Series ${pad(track + 1)}</span></div>
+      <div class="tally"><span>You <strong>${you.wins}</strong></span><i>vs</i><span>Jev <strong>${jev.wins}</strong></span></div>
+      <table><thead><tr><th>Round</th><th>You</th><th>Jev</th><th>Winner</th></tr></thead>
+      <tbody>${answers.map((a, i) => `<tr><td>${pad(i + 1)}</td>${cell(a, 'you', a.ms)}${cell(a, 'ai', a.aiMs)}<td>${a.winner === 'you' ? 'You' : a.winner === 'ai' ? 'Jev' : '—'}</td></tr>`).join('')}</tbody>
+      <tfoot><tr><th>Total</th><td>${seconds(you.total)}</td><td>${seconds(jev.total)}</td><td></td></tr></tfoot></table>
+      ${best ? '<div class="legend">Series best · ' + Number(best.wins) + ' wins · ' + Number(best.hits) + ' correct · ' + seconds(best.total) + '</div>' : ''}</div></section>`
     handlers.share = async () => {
       const msg =
         'Jevolution · Series ' +
-        pad(series + 1) +
-        ' — Me ' +
-        user +
-        ' vs Jev ' +
-        ai +
-        ' in ' +
-        time +
-        's. Can you beat Jev?' +
-        (location.protocol === 'https:'
-          ? ' ' + location.origin + location.pathname + '#play-' + pad(series + 1)
-          : '')
+        pad(track + 1) +
+        ' — I won ' +
+        you.wins +
+        ' rounds to Jev’s ' +
+        jev.wins +
+        '. ' +
+        you.hits +
+        '/' +
+        deck.length +
+        ' correct in ' +
+        seconds(you.total) +
+        '. Can you beat Jev? https://atbender.github.io/jevolution/#play-' +
+        pad(track + 1)
       try {
         await navigator.clipboard.writeText(msg)
         notify('Score copied')
@@ -648,21 +778,8 @@ function play() {
     }
   }
   handlers.begin = round
-  handlers.switch = () => {
-    series = (series + 1) % leagues.length
-    deck = getSeries()
-    intro()
-  }
-  handlers.continue = () => {
-    if (!locked) return
-    index++
-    if (index === 5) finish()
-    else round()
-  }
-  handlers.again = () => {
-    series = (series + 1) % leagues.length
-    play()
-  }
+  handlers.switch = () => selectTrack((track + 1) % tracks.length)
+  handlers.again = () => navigate('play-' + pad(((track + 1) % tracks.length) + 1))
   intro()
 }
 show(location.hash.slice(1))

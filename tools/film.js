@@ -90,7 +90,7 @@ try {
           tile(logo, 935, 360 + 8 * Math.sin(u * 1.5), 755 * s)
           const x = 82 - 45 * (1 - smooth(u * 3))
           text(
-            end ? 'JEVOLUTION   /   03 PLAY' : 'JEVOLUTION   /   01 HUNT',
+            end ? 'JEVOLUTION   /   03 RACE' : 'JEVOLUTION   /   01 HUNT',
             x,
             195,
             19,
@@ -99,7 +99,7 @@ try {
           )
           text(end ? 'Can you' : 'Find this', x, 330, 108)
           text(end ? 'beat Jev?' : 'logo.', x, 444, 108, pink)
-          text(end ? 'Five rounds. Your turn.' : 'One mark hidden in a crowd.', x, 530, 32, grey)
+          text(end ? '60 grids. Race the clock.' : 'One mark hidden in a crowd.', x, 530, 32, grey)
         } else if (t < 5) {
           const u = t - 2.5,
             a = clamp(u / 2)
@@ -157,7 +157,7 @@ try {
           box(left - 4, top - 4, width + 8, height + 8, white, 4 / z)
           c.restore()
           c.globalAlpha = smooth(u - 0.25)
-          text('99% match probability', 640, 663, 50, white, false, 'center')
+          text('99% · Original hunt', 640, 663, 50, white, false, 'center')
         } else if (t < 12) {
           text('Too easy.', 640, 322, 128, white, false, 'center')
           c.globalAlpha = smooth((t - 10.35) * 3)
