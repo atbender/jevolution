@@ -1,5 +1,7 @@
 # Jevolution
 
+[Play Jevolution](https://atbender.github.io/jevolution/) · [Jump to the rematch](https://atbender.github.io/jevolution/#play)
+
 Can you find the mark that fooled Jev?
 
 This is an independent entry for [Zach’s TypeSafe logo challenge](https://x.com/prodnotgod/status/2132626327610278035). The game runs entirely in a browser. You can inspect the real model decisions and reproduce the experiments with Node.js.
