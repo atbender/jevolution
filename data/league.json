@@ -1,0 +1,2742 @@
+[
+  {
+    "seed": 431,
+    "generations": [
+      {
+        "pool": [
+          794756,
+          20524,
+          607360,
+          336004,
+          49173,
+          269328,
+          426242,
+          66160
+        ],
+        "parents": [],
+        "ancestry": {
+          "20524": [],
+          "49173": [],
+          "66160": [],
+          "269328": [],
+          "336004": [],
+          "426242": [],
+          "607360": [],
+          "794756": []
+        },
+        "board": [
+          607360,
+          426242,
+          269328,
+          794756,
+          20524,
+          49173,
+          66160,
+          0,
+          336004
+        ],
+        "fitness": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "D",
+          "index": 3,
+          "probabilities": {
+            "A": 0.28,
+            "B": 0.02,
+            "C": 0.1,
+            "D": 0.42,
+            "E": 0.03,
+            "F": 0.03,
+            "G": 0.12,
+            "H": 0
+          },
+          "confidence": 0.34,
+          "usage": {
+            "input_tokens": 3300,
+            "output_tokens": 73,
+            "cost": 0.0001386,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.0001386,
+              "upstream_inference_prompt_cost": 0.0001386,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 1035
+        },
+        "game": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "H",
+          "index": 7,
+          "probabilities": {
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 0,
+            "E": 0,
+            "F": 0,
+            "G": 0,
+            "H": 1,
+            "I": 0
+          },
+          "confidence": 1,
+          "usage": {
+            "input_tokens": 3628,
+            "output_tokens": 80,
+            "cost": 0.000152376,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000152376,
+              "upstream_inference_prompt_cost": 0.000152376,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 333
+        },
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "H",
+          "index": 7,
+          "probabilities": {
+            "A": 0,
+            "B": 0.02,
+            "C": 0,
+            "D": 0.02,
+            "E": 0,
+            "F": 0.03,
+            "G": 0,
+            "H": 0.87,
+            "I": 0.06
+          },
+          "confidence": 0.85,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 701
+        }
+      },
+      {
+        "pool": [
+          336004,
+          1843332,
+          794756,
+          270468,
+          327812,
+          73860,
+          362754,
+          786564
+        ],
+        "parents": [
+          336004,
+          794756,
+          426242
+        ],
+        "ancestry": {
+          "73860": [
+            336004,
+            794756
+          ],
+          "270468": [
+            794756,
+            794756
+          ],
+          "327812": [
+            336004,
+            336004
+          ],
+          "362754": [
+            426242,
+            336004
+          ],
+          "786564": [
+            426242,
+            794756
+          ],
+          "1843332": [
+            794756,
+            794756
+          ]
+        },
+        "board": [
+          270468,
+          73860,
+          1843332,
+          362754,
+          336004,
+          786564,
+          0,
+          327812,
+          794756
+        ],
+        "fitness": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "D",
+          "index": 3,
+          "probabilities": {
+            "A": 0.12,
+            "B": 0.02,
+            "C": 0.02,
+            "D": 0.76,
+            "E": 0.03,
+            "F": 0.02,
+            "G": 0.01,
+            "H": 0.02
+          },
+          "confidence": 0.73,
+          "usage": {
+            "input_tokens": 3304,
+            "output_tokens": 73,
+            "cost": 0.000138768,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000138768,
+              "upstream_inference_prompt_cost": 0.000138768,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 481
+        },
+        "game": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "G",
+          "index": 6,
+          "probabilities": {
+            "A": 0.01,
+            "B": 0,
+            "C": 0,
+            "D": 0,
+            "E": 0,
+            "F": 0,
+            "G": 0.99,
+            "H": 0,
+            "I": 0
+          },
+          "confidence": 0.99,
+          "usage": {
+            "input_tokens": 3630,
+            "output_tokens": 80,
+            "cost": 0.00015246,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.00015246,
+              "upstream_inference_prompt_cost": 0.00015246,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 350
+        },
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "G",
+          "index": 6,
+          "probabilities": {
+            "A": 0.11,
+            "B": 0.02,
+            "C": 0,
+            "D": 0,
+            "E": 0.01,
+            "F": 0,
+            "G": 0.85,
+            "H": 0.01,
+            "I": 0
+          },
+          "confidence": 0.83,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 513
+        }
+      },
+      {
+        "pool": [
+          270464,
+          73860,
+          794756,
+          270468,
+          327808,
+          262272,
+          336004,
+          336000
+        ],
+        "parents": [
+          270468,
+          336004,
+          327812
+        ],
+        "ancestry": {
+          "73860": [
+            336004,
+            327812
+          ],
+          "262272": [
+            327812,
+            270468
+          ],
+          "270464": [
+            270468,
+            270468
+          ],
+          "327808": [
+            336004,
+            327812
+          ],
+          "336000": [
+            336004,
+            270468
+          ],
+          "794756": [
+            270468,
+            270468
+          ]
+        },
+        "board": [
+          794756,
+          270468,
+          270464,
+          327808,
+          262272,
+          336004,
+          336000,
+          73860,
+          0
+        ],
+        "fitness": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "F",
+          "index": 5,
+          "probabilities": {
+            "A": 0.11,
+            "B": 0.02,
+            "C": 0.01,
+            "D": 0.21,
+            "E": 0.02,
+            "F": 0.61,
+            "G": 0.01,
+            "H": 0.01
+          },
+          "confidence": 0.55,
+          "usage": {
+            "input_tokens": 3294,
+            "output_tokens": 73,
+            "cost": 0.000138348,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000138348,
+              "upstream_inference_prompt_cost": 0.000138348,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 507
+        },
+        "game": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "I",
+          "index": 8,
+          "probabilities": {
+            "A": 0,
+            "B": 0.01,
+            "C": 0.03,
+            "D": 0,
+            "E": 0.05,
+            "F": 0,
+            "G": 0,
+            "H": 0,
+            "I": 0.91
+          },
+          "confidence": 0.9,
+          "usage": {
+            "input_tokens": 3631,
+            "output_tokens": 80,
+            "cost": 0.000152502,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000152502,
+              "upstream_inference_prompt_cost": 0.000152502,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 273
+        },
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "I",
+          "index": 8,
+          "probabilities": {
+            "A": 0.01,
+            "B": 0.08,
+            "C": 0.07,
+            "D": 0.01,
+            "E": 0.11,
+            "F": 0.01,
+            "G": 0,
+            "H": 0.01,
+            "I": 0.7
+          },
+          "confidence": 0.66,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 531
+        }
+      },
+      {
+        "pool": [
+          401536,
+          262272,
+          303232,
+          128,
+          270336,
+          270468,
+          262304,
+          262784
+        ],
+        "parents": [
+          262272,
+          270468,
+          270464
+        ],
+        "ancestry": {
+          "128": [
+            262272,
+            262272
+          ],
+          "262304": [
+            262272,
+            270464
+          ],
+          "262784": [
+            262272,
+            262272
+          ],
+          "270336": [
+            270464,
+            270468
+          ],
+          "303232": [
+            270468,
+            270464
+          ],
+          "401536": [
+            270464,
+            270464
+          ]
+        },
+        "board": [
+          262272,
+          303232,
+          270468,
+          262784,
+          262304,
+          0,
+          128,
+          270336,
+          401536
+        ],
+        "fitness": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "E",
+          "index": 4,
+          "probabilities": {
+            "A": 0.15,
+            "B": 0.16,
+            "C": 0.01,
+            "D": 0.21,
+            "E": 0.42,
+            "F": 0.05,
+            "G": 0,
+            "H": 0
+          },
+          "confidence": 0.34,
+          "usage": {
+            "input_tokens": 3299,
+            "output_tokens": 73,
+            "cost": 0.000138558,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000138558,
+              "upstream_inference_prompt_cost": 0.000138558,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 423
+        },
+        "game": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "F",
+          "index": 5,
+          "probabilities": {
+            "A": 0.01,
+            "B": 0,
+            "C": 0,
+            "D": 0,
+            "E": 0,
+            "F": 0.97,
+            "G": 0.01,
+            "H": 0.01,
+            "I": 0
+          },
+          "confidence": 0.97,
+          "usage": {
+            "input_tokens": 3618,
+            "output_tokens": 80,
+            "cost": 0.000151956,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000151956,
+              "upstream_inference_prompt_cost": 0.000151956,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 273
+        },
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "F",
+          "index": 5,
+          "probabilities": {
+            "A": 0.06,
+            "B": 0.01,
+            "C": 0.04,
+            "D": 0.01,
+            "E": 0.01,
+            "F": 0.58,
+            "G": 0.04,
+            "H": 0.12,
+            "I": 0.13
+          },
+          "confidence": 0.53,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 1173
+        }
+      },
+      {
+        "pool": [
+          8192,
+          262656,
+          270336,
+          130,
+          270848,
+          262273,
+          128,
+          262144
+        ],
+        "parents": [
+          270336,
+          128,
+          262272
+        ],
+        "ancestry": {
+          "130": [
+            262272,
+            128
+          ],
+          "8192": [
+            270336,
+            270336
+          ],
+          "262144": [
+            262272,
+            270336
+          ],
+          "262273": [
+            262272,
+            128
+          ],
+          "262656": [
+            270336,
+            128
+          ],
+          "270848": [
+            270336,
+            270336
+          ]
+        },
+        "board": [
+          0,
+          270848,
+          128,
+          262144,
+          8192,
+          130,
+          262656,
+          262273,
+          270336
+        ],
+        "fitness": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "H",
+          "index": 7,
+          "probabilities": {
+            "A": 0.06,
+            "B": 0.01,
+            "C": 0.02,
+            "D": 0.01,
+            "E": 0.01,
+            "F": 0.01,
+            "G": 0.11,
+            "H": 0.77
+          },
+          "confidence": 0.74,
+          "usage": {
+            "input_tokens": 3301,
+            "output_tokens": 73,
+            "cost": 0.000138642,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000138642,
+              "upstream_inference_prompt_cost": 0.000138642,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 422
+        },
+        "game": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "A",
+          "index": 0,
+          "probabilities": {
+            "A": 0.99,
+            "B": 0,
+            "C": 0,
+            "D": 0.01,
+            "E": 0,
+            "F": 0,
+            "G": 0,
+            "H": 0,
+            "I": 0
+          },
+          "confidence": 0.99,
+          "usage": {
+            "input_tokens": 3618,
+            "output_tokens": 80,
+            "cost": 0.000151956,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000151956,
+              "upstream_inference_prompt_cost": 0.000151956,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 284
+        },
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "A",
+          "index": 0,
+          "probabilities": {
+            "A": 0.37,
+            "B": 0.08,
+            "C": 0.05,
+            "D": 0.13,
+            "E": 0.15,
+            "F": 0.01,
+            "G": 0.08,
+            "H": 0.03,
+            "I": 0.1
+          },
+          "confidence": 0.29,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 503
+        }
+      }
+    ]
+  },
+  {
+    "seed": 1879,
+    "generations": [
+      {
+        "pool": [
+          283650,
+          263489,
+          524814,
+          1248256,
+          18736,
+          1118214,
+          3460,
+          90628
+        ],
+        "parents": [],
+        "ancestry": {
+          "3460": [],
+          "18736": [],
+          "90628": [],
+          "263489": [],
+          "283650": [],
+          "524814": [],
+          "1118214": [],
+          "1248256": []
+        },
+        "board": [
+          263489,
+          524814,
+          0,
+          90628,
+          18736,
+          283650,
+          1248256,
+          3460,
+          1118214
+        ],
+        "fitness": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "H",
+          "index": 7,
+          "probabilities": {
+            "A": 0.07,
+            "B": 0.01,
+            "C": 0.01,
+            "D": 0.05,
+            "E": 0,
+            "F": 0.31,
+            "G": 0,
+            "H": 0.55
+          },
+          "confidence": 0.49,
+          "usage": {
+            "input_tokens": 3295,
+            "output_tokens": 73,
+            "cost": 0.00013839,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.00013839,
+              "upstream_inference_prompt_cost": 0.00013839,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 421
+        },
+        "game": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "C",
+          "index": 2,
+          "probabilities": {
+            "A": 0,
+            "B": 0,
+            "C": 1,
+            "D": 0,
+            "E": 0,
+            "F": 0,
+            "G": 0,
+            "H": 0,
+            "I": 0
+          },
+          "confidence": 1,
+          "usage": {
+            "input_tokens": 3614,
+            "output_tokens": 80,
+            "cost": 0.000151788,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000151788,
+              "upstream_inference_prompt_cost": 0.000151788,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 263
+        },
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "C",
+          "index": 2,
+          "probabilities": {
+            "A": 0,
+            "B": 0,
+            "C": 0.91,
+            "D": 0.04,
+            "E": 0,
+            "F": 0,
+            "G": 0.01,
+            "H": 0,
+            "I": 0.04
+          },
+          "confidence": 0.9,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 795
+        }
+      },
+      {
+        "pool": [
+          90628,
+          1118212,
+          1118214,
+          352770,
+          13318,
+          345100,
+          1134598,
+          4098
+        ],
+        "parents": [
+          90628,
+          1118214,
+          283650
+        ],
+        "ancestry": {
+          "4098": [
+            283650,
+            1118214
+          ],
+          "13318": [
+            90628,
+            283650
+          ],
+          "345100": [
+            283650,
+            90628
+          ],
+          "352770": [
+            283650,
+            90628
+          ],
+          "1118212": [
+            1118214,
+            1118214
+          ],
+          "1134598": [
+            1118214,
+            90628
+          ]
+        },
+        "board": [
+          1118214,
+          0,
+          1118212,
+          90628,
+          4098,
+          13318,
+          352770,
+          1134598,
+          345100
+        ],
+        "fitness": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "H",
+          "index": 7,
+          "probabilities": {
+            "A": 0.23,
+            "B": 0.15,
+            "C": 0.04,
+            "D": 0.04,
+            "E": 0.04,
+            "F": 0,
+            "G": 0.04,
+            "H": 0.46
+          },
+          "confidence": 0.38,
+          "usage": {
+            "input_tokens": 3299,
+            "output_tokens": 73,
+            "cost": 0.000138558,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000138558,
+              "upstream_inference_prompt_cost": 0.000138558,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 443
+        },
+        "game": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "B",
+          "index": 1,
+          "probabilities": {
+            "A": 0,
+            "B": 0.98,
+            "C": 0.01,
+            "D": 0,
+            "E": 0.01,
+            "F": 0,
+            "G": 0,
+            "H": 0,
+            "I": 0
+          },
+          "confidence": 0.98,
+          "usage": {
+            "input_tokens": 3615,
+            "output_tokens": 80,
+            "cost": 0.00015183,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.00015183,
+              "upstream_inference_prompt_cost": 0.00015183,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 298
+        },
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "B",
+          "index": 1,
+          "probabilities": {
+            "A": 0.01,
+            "B": 0.8,
+            "C": 0.13,
+            "D": 0.03,
+            "E": 0.02,
+            "F": 0,
+            "G": 0.01,
+            "H": 0,
+            "I": 0
+          },
+          "confidence": 0.78,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 661
+        }
+      },
+      {
+        "pool": [
+          90628,
+          4096,
+          8192,
+          1118724,
+          4098,
+          4102,
+          78336,
+          2
+        ],
+        "parents": [
+          4098,
+          90628,
+          1118212
+        ],
+        "ancestry": {
+          "2": [
+            4098,
+            4098
+          ],
+          "4096": [
+            4098,
+            4098
+          ],
+          "4102": [
+            1118212,
+            4098
+          ],
+          "8192": [
+            4098,
+            90628
+          ],
+          "78336": [
+            4098,
+            90628
+          ],
+          "1118724": [
+            1118212,
+            1118212
+          ]
+        },
+        "board": [
+          0,
+          78336,
+          8192,
+          2,
+          4098,
+          4096,
+          4102,
+          90628,
+          1118724
+        ],
+        "fitness": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "C",
+          "index": 2,
+          "probabilities": {
+            "A": 0.02,
+            "B": 0.04,
+            "C": 0.75,
+            "D": 0,
+            "E": 0.01,
+            "F": 0,
+            "G": 0,
+            "H": 0.18
+          },
+          "confidence": 0.71,
+          "usage": {
+            "input_tokens": 3287,
+            "output_tokens": 73,
+            "cost": 0.000138054,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000138054,
+              "upstream_inference_prompt_cost": 0.000138054,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 483
+        },
+        "game": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "A",
+          "index": 0,
+          "probabilities": {
+            "A": 0.98,
+            "B": 0,
+            "C": 0.01,
+            "D": 0,
+            "E": 0,
+            "F": 0.01,
+            "G": 0,
+            "H": 0,
+            "I": 0
+          },
+          "confidence": 0.98,
+          "usage": {
+            "input_tokens": 3622,
+            "output_tokens": 80,
+            "cost": 0.000152124,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000152124,
+              "upstream_inference_prompt_cost": 0.000152124,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 277
+        },
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "A",
+          "index": 0,
+          "probabilities": {
+            "A": 0.63,
+            "B": 0.01,
+            "C": 0.15,
+            "D": 0.06,
+            "E": 0.01,
+            "F": 0.08,
+            "G": 0,
+            "H": 0.05,
+            "I": 0.01
+          },
+          "confidence": 0.58,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 526
+        }
+      },
+      {
+        "pool": [
+          20480,
+          4100,
+          66,
+          139264,
+          16384,
+          2,
+          8192,
+          8196
+        ],
+        "parents": [
+          8192,
+          2,
+          4096
+        ],
+        "ancestry": {
+          "66": [
+            2,
+            2
+          ],
+          "4100": [
+            4096,
+            2
+          ],
+          "8196": [
+            2,
+            8192
+          ],
+          "16384": [
+            4096,
+            2
+          ],
+          "20480": [
+            4096,
+            8192
+          ],
+          "139264": [
+            2,
+            8192
+          ]
+        },
+        "board": [
+          66,
+          0,
+          2,
+          16384,
+          4100,
+          8192,
+          20480,
+          139264,
+          8196
+        ],
+        "fitness": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "E",
+          "index": 4,
+          "probabilities": {
+            "A": 0.02,
+            "B": 0.01,
+            "C": 0.02,
+            "D": 0.02,
+            "E": 0.47,
+            "F": 0.09,
+            "G": 0.1,
+            "H": 0.27
+          },
+          "confidence": 0.39,
+          "usage": {
+            "input_tokens": 3288,
+            "output_tokens": 73,
+            "cost": 0.000138096,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000138096,
+              "upstream_inference_prompt_cost": 0.000138096,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 408
+        },
+        "game": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "B",
+          "index": 1,
+          "probabilities": {
+            "A": 0,
+            "B": 0.96,
+            "C": 0.01,
+            "D": 0.01,
+            "E": 0,
+            "F": 0.01,
+            "G": 0,
+            "H": 0,
+            "I": 0.01
+          },
+          "confidence": 0.96,
+          "usage": {
+            "input_tokens": 3628,
+            "output_tokens": 80,
+            "cost": 0.000152376,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000152376,
+              "upstream_inference_prompt_cost": 0.000152376,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 284
+        },
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "B",
+          "index": 1,
+          "probabilities": {
+            "A": 0.01,
+            "B": 0.44,
+            "C": 0.01,
+            "D": 0.2,
+            "E": 0,
+            "F": 0.07,
+            "G": 0,
+            "H": 0.19,
+            "I": 0.08
+          },
+          "confidence": 0.37,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 917
+        }
+      },
+      {
+        "pool": [
+          24576,
+          16384,
+          8228,
+          40964,
+          8196,
+          139264,
+          8192,
+          40960
+        ],
+        "parents": [
+          16384,
+          8196,
+          8192
+        ],
+        "ancestry": {
+          "8192": [
+            16384,
+            8192
+          ],
+          "8228": [
+            8196,
+            8192
+          ],
+          "24576": [
+            16384,
+            8192
+          ],
+          "40960": [
+            8196,
+            8192
+          ],
+          "40964": [
+            8196,
+            16384
+          ],
+          "139264": [
+            8192,
+            8196
+          ]
+        },
+        "board": [
+          139264,
+          40960,
+          40964,
+          8228,
+          8196,
+          0,
+          16384,
+          24576,
+          8192
+        ],
+        "fitness": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "E",
+          "index": 4,
+          "probabilities": {
+            "A": 0.03,
+            "B": 0.24,
+            "C": 0.01,
+            "D": 0,
+            "E": 0.53,
+            "F": 0,
+            "G": 0.18,
+            "H": 0.01
+          },
+          "confidence": 0.46,
+          "usage": {
+            "input_tokens": 3299,
+            "output_tokens": 73,
+            "cost": 0.000138558,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000138558,
+              "upstream_inference_prompt_cost": 0.000138558,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 415
+        },
+        "game": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "F",
+          "index": 5,
+          "probabilities": {
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 0,
+            "E": 0.12,
+            "F": 0.83,
+            "G": 0.01,
+            "H": 0.01,
+            "I": 0.03
+          },
+          "confidence": 0.81,
+          "usage": {
+            "input_tokens": 3625,
+            "output_tokens": 80,
+            "cost": 0.00015225,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.00015225,
+              "upstream_inference_prompt_cost": 0.00015225,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 258
+        },
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "E",
+          "index": 4,
+          "probabilities": {
+            "A": 0.06,
+            "B": 0.02,
+            "C": 0.02,
+            "D": 0.01,
+            "E": 0.32,
+            "F": 0.23,
+            "G": 0.08,
+            "H": 0.13,
+            "I": 0.13
+          },
+          "confidence": 0.24,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 542
+        }
+      }
+    ]
+  },
+  {
+    "seed": 2917,
+    "generations": [
+      {
+        "pool": [
+          714,
+          557108,
+          16684,
+          819268,
+          198016,
+          8837,
+          849,
+          287236
+        ],
+        "parents": [],
+        "ancestry": {
+          "714": [],
+          "849": [],
+          "8837": [],
+          "16684": [],
+          "198016": [],
+          "287236": [],
+          "557108": [],
+          "819268": []
+        },
+        "board": [
+          819268,
+          0,
+          8837,
+          714,
+          557108,
+          198016,
+          849,
+          287236,
+          16684
+        ],
+        "fitness": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "H",
+          "index": 7,
+          "probabilities": {
+            "A": 0.01,
+            "B": 0,
+            "C": 0,
+            "D": 0.03,
+            "E": 0.15,
+            "F": 0.01,
+            "G": 0,
+            "H": 0.8
+          },
+          "confidence": 0.77,
+          "usage": {
+            "input_tokens": 3293,
+            "output_tokens": 73,
+            "cost": 0.000138306,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000138306,
+              "upstream_inference_prompt_cost": 0.000138306,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 442
+        },
+        "game": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "B",
+          "index": 1,
+          "probabilities": {
+            "A": 0,
+            "B": 1,
+            "C": 0,
+            "D": 0,
+            "E": 0,
+            "F": 0,
+            "G": 0,
+            "H": 0,
+            "I": 0
+          },
+          "confidence": 1,
+          "usage": {
+            "input_tokens": 3622,
+            "output_tokens": 80,
+            "cost": 0.000152124,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000152124,
+              "upstream_inference_prompt_cost": 0.000152124,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 272
+        },
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "B",
+          "index": 1,
+          "probabilities": {
+            "A": 0.02,
+            "B": 0.63,
+            "C": 0,
+            "D": 0,
+            "E": 0.01,
+            "F": 0.04,
+            "G": 0,
+            "H": 0.3,
+            "I": 0
+          },
+          "confidence": 0.58,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 507
+        }
+      },
+      {
+        "pool": [
+          287238,
+          49732,
+          426432,
+          140032,
+          287236,
+          557124,
+          198016,
+          558400
+        ],
+        "parents": [
+          287236,
+          198016,
+          819268
+        ],
+        "ancestry": {
+          "49732": [
+            819268,
+            287236
+          ],
+          "140032": [
+            198016,
+            287236
+          ],
+          "287238": [
+            287236,
+            287236
+          ],
+          "426432": [
+            198016,
+            819268
+          ],
+          "557124": [
+            819268,
+            819268
+          ],
+          "558400": [
+            819268,
+            198016
+          ]
+        },
+        "board": [
+          49732,
+          198016,
+          287238,
+          558400,
+          426432,
+          287236,
+          140032,
+          557124,
+          0
+        ],
+        "fitness": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "E",
+          "index": 4,
+          "probabilities": {
+            "A": 0.23,
+            "B": 0.03,
+            "C": 0.06,
+            "D": 0.19,
+            "E": 0.41,
+            "F": 0.01,
+            "G": 0.06,
+            "H": 0.01
+          },
+          "confidence": 0.33,
+          "usage": {
+            "input_tokens": 3293,
+            "output_tokens": 73,
+            "cost": 0.000138306,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000138306,
+              "upstream_inference_prompt_cost": 0.000138306,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 387
+        },
+        "game": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "I",
+          "index": 8,
+          "probabilities": {
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 0,
+            "E": 0,
+            "F": 0,
+            "G": 0,
+            "H": 0,
+            "I": 1
+          },
+          "confidence": 1,
+          "usage": {
+            "input_tokens": 3623,
+            "output_tokens": 80,
+            "cost": 0.000152166,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000152166,
+              "upstream_inference_prompt_cost": 0.000152166,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 261
+        },
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "I",
+          "index": 8,
+          "probabilities": {
+            "A": 0,
+            "B": 0.01,
+            "C": 0.01,
+            "D": 0,
+            "E": 0.01,
+            "F": 0.04,
+            "G": 0.01,
+            "H": 0,
+            "I": 0.92
+          },
+          "confidence": 0.91,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 679
+        }
+      },
+      {
+        "pool": [
+          29444,
+          90884,
+          8448,
+          287232,
+          287238,
+          172544,
+          57856,
+          287236
+        ],
+        "parents": [
+          287236,
+          287238,
+          140032
+        ],
+        "ancestry": {
+          "8448": [
+            140032,
+            287236
+          ],
+          "29444": [
+            140032,
+            287238
+          ],
+          "57856": [
+            287238,
+            140032
+          ],
+          "90884": [
+            287236,
+            140032
+          ],
+          "172544": [
+            287236,
+            140032
+          ],
+          "287232": [
+            287236,
+            287236
+          ]
+        },
+        "board": [
+          287232,
+          287236,
+          0,
+          172544,
+          8448,
+          57856,
+          287238,
+          90884,
+          29444
+        ],
+        "fitness": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "C",
+          "index": 2,
+          "probabilities": {
+            "A": 0.03,
+            "B": 0.02,
+            "C": 0.48,
+            "D": 0.22,
+            "E": 0.02,
+            "F": 0.01,
+            "G": 0.01,
+            "H": 0.21
+          },
+          "confidence": 0.41,
+          "usage": {
+            "input_tokens": 3298,
+            "output_tokens": 73,
+            "cost": 0.000138516,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000138516,
+              "upstream_inference_prompt_cost": 0.000138516,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 431
+        },
+        "game": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "C",
+          "index": 2,
+          "probabilities": {
+            "A": 0,
+            "B": 0.01,
+            "C": 0.99,
+            "D": 0,
+            "E": 0,
+            "F": 0,
+            "G": 0,
+            "H": 0,
+            "I": 0
+          },
+          "confidence": 0.99,
+          "usage": {
+            "input_tokens": 3625,
+            "output_tokens": 80,
+            "cost": 0.00015225,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.00015225,
+              "upstream_inference_prompt_cost": 0.00015225,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 254
+        },
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "C",
+          "index": 2,
+          "probabilities": {
+            "A": 0.02,
+            "B": 0.06,
+            "C": 0.45,
+            "D": 0,
+            "E": 0.35,
+            "F": 0.01,
+            "G": 0.01,
+            "H": 0.07,
+            "I": 0.03
+          },
+          "confidence": 0.38,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 547
+        }
+      },
+      {
+        "pool": [
+          286724,
+          8960,
+          274436,
+          270598,
+          8448,
+          8708,
+          287232,
+          794624
+        ],
+        "parents": [
+          8448,
+          287232,
+          287236
+        ],
+        "ancestry": {
+          "8708": [
+            8448,
+            287236
+          ],
+          "8960": [
+            8448,
+            8448
+          ],
+          "270598": [
+            8448,
+            287236
+          ],
+          "274436": [
+            287236,
+            8448
+          ],
+          "286724": [
+            287236,
+            287236
+          ],
+          "794624": [
+            8448,
+            287236
+          ]
+        },
+        "board": [
+          794624,
+          8960,
+          286724,
+          8448,
+          274436,
+          287232,
+          0,
+          270598,
+          8708
+        ],
+        "fitness": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "A",
+          "index": 0,
+          "probabilities": {
+            "A": 0.47,
+            "B": 0.03,
+            "C": 0.15,
+            "D": 0.01,
+            "E": 0.22,
+            "F": 0.05,
+            "G": 0.04,
+            "H": 0.03
+          },
+          "confidence": 0.39,
+          "usage": {
+            "input_tokens": 3304,
+            "output_tokens": 73,
+            "cost": 0.000138768,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000138768,
+              "upstream_inference_prompt_cost": 0.000138768,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 422
+        },
+        "game": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "G",
+          "index": 6,
+          "probabilities": {
+            "A": 0,
+            "B": 0,
+            "C": 0.02,
+            "D": 0,
+            "E": 0,
+            "F": 0,
+            "G": 0.98,
+            "H": 0,
+            "I": 0
+          },
+          "confidence": 0.98,
+          "usage": {
+            "input_tokens": 3616,
+            "output_tokens": 80,
+            "cost": 0.000151872,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000151872,
+              "upstream_inference_prompt_cost": 0.000151872,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 279
+        },
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "G",
+          "index": 6,
+          "probabilities": {
+            "A": 0.01,
+            "B": 0.01,
+            "C": 0.07,
+            "D": 0.07,
+            "E": 0.03,
+            "F": 0.11,
+            "G": 0.36,
+            "H": 0.01,
+            "I": 0.33
+          },
+          "confidence": 0.28,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 470
+        }
+      },
+      {
+        "pool": [
+          274948,
+          270468,
+          8448,
+          24592,
+          8192,
+          274432,
+          286724,
+          417796
+        ],
+        "parents": [
+          286724,
+          8448,
+          274436
+        ],
+        "ancestry": {
+          "8192": [
+            8448,
+            274436
+          ],
+          "24592": [
+            286724,
+            8448
+          ],
+          "270468": [
+            8448,
+            274436
+          ],
+          "274432": [
+            274436,
+            8448
+          ],
+          "274948": [
+            274436,
+            286724
+          ],
+          "417796": [
+            286724,
+            286724
+          ]
+        },
+        "board": [
+          8448,
+          24592,
+          8192,
+          0,
+          286724,
+          274948,
+          417796,
+          270468,
+          274432
+        ],
+        "fitness": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "E",
+          "index": 4,
+          "probabilities": {
+            "A": 0.01,
+            "B": 0.01,
+            "C": 0.03,
+            "D": 0,
+            "E": 0.9,
+            "F": 0.01,
+            "G": 0.03,
+            "H": 0.01
+          },
+          "confidence": 0.89,
+          "usage": {
+            "input_tokens": 3299,
+            "output_tokens": 73,
+            "cost": 0.000138558,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000138558,
+              "upstream_inference_prompt_cost": 0.000138558,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 459
+        },
+        "game": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "D",
+          "index": 3,
+          "probabilities": {
+            "A": 0.01,
+            "B": 0,
+            "C": 0.22,
+            "D": 0.77,
+            "E": 0,
+            "F": 0,
+            "G": 0,
+            "H": 0,
+            "I": 0
+          },
+          "confidence": 0.74,
+          "usage": {
+            "input_tokens": 3622,
+            "output_tokens": 80,
+            "cost": 0.000152124,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000152124,
+              "upstream_inference_prompt_cost": 0.000152124,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 298
+        },
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "D",
+          "index": 3,
+          "probabilities": {
+            "A": 0.06,
+            "B": 0,
+            "C": 0.17,
+            "D": 0.63,
+            "E": 0.07,
+            "F": 0.01,
+            "G": 0.01,
+            "H": 0.02,
+            "I": 0.03
+          },
+          "confidence": 0.58,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 887
+        }
+      }
+    ]
+  },
+  {
+    "seed": 7301,
+    "generations": [
+      {
+        "pool": [
+          622604,
+          262849,
+          795680,
+          17697,
+          2573,
+          372,
+          27137,
+          14864
+        ],
+        "parents": [],
+        "ancestry": {
+          "372": [],
+          "2573": [],
+          "14864": [],
+          "17697": [],
+          "27137": [],
+          "262849": [],
+          "622604": [],
+          "795680": []
+        },
+        "board": [
+          795680,
+          0,
+          622604,
+          262849,
+          14864,
+          27137,
+          372,
+          2573,
+          17697
+        ],
+        "fitness": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "G",
+          "index": 6,
+          "probabilities": {
+            "A": 0.18,
+            "B": 0.05,
+            "C": 0.37,
+            "D": 0.01,
+            "E": 0,
+            "F": 0,
+            "G": 0.39,
+            "H": 0
+          },
+          "confidence": 0.3,
+          "usage": {
+            "input_tokens": 3300,
+            "output_tokens": 73,
+            "cost": 0.0001386,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.0001386,
+              "upstream_inference_prompt_cost": 0.0001386,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 461
+        },
+        "game": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "B",
+          "index": 1,
+          "probabilities": {
+            "A": 0,
+            "B": 1,
+            "C": 0,
+            "D": 0,
+            "E": 0,
+            "F": 0,
+            "G": 0,
+            "H": 0,
+            "I": 0
+          },
+          "confidence": 1,
+          "usage": {
+            "input_tokens": 3622,
+            "output_tokens": 80,
+            "cost": 0.000152124,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000152124,
+              "upstream_inference_prompt_cost": 0.000152124,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 271
+        },
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "B",
+          "index": 1,
+          "probabilities": {
+            "A": 0.02,
+            "B": 0.92,
+            "C": 0,
+            "D": 0,
+            "E": 0,
+            "F": 0.05,
+            "G": 0,
+            "H": 0,
+            "I": 0.01
+          },
+          "confidence": 0.91,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 505
+        }
+      },
+      {
+        "pool": [
+          795680,
+          26629,
+          27136,
+          18953,
+          8224,
+          27137,
+          66568,
+          17024
+        ],
+        "parents": [
+          27137,
+          795680,
+          622604
+        ],
+        "ancestry": {
+          "8224": [
+            795680,
+            27137
+          ],
+          "17024": [
+            27137,
+            622604
+          ],
+          "18953": [
+            622604,
+            27137
+          ],
+          "26629": [
+            27137,
+            622604
+          ],
+          "27136": [
+            27137,
+            27137
+          ],
+          "66568": [
+            795680,
+            622604
+          ]
+        },
+        "board": [
+          0,
+          26629,
+          18953,
+          27137,
+          795680,
+          66568,
+          27136,
+          8224,
+          17024
+        ],
+        "fitness": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "E",
+          "index": 4,
+          "probabilities": {
+            "A": 0.02,
+            "B": 0.03,
+            "C": 0.03,
+            "D": 0,
+            "E": 0.65,
+            "F": 0.01,
+            "G": 0.02,
+            "H": 0.24
+          },
+          "confidence": 0.6,
+          "usage": {
+            "input_tokens": 3300,
+            "output_tokens": 73,
+            "cost": 0.0001386,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.0001386,
+              "upstream_inference_prompt_cost": 0.0001386,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 480
+        },
+        "game": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "A",
+          "index": 0,
+          "probabilities": {
+            "A": 0.49,
+            "B": 0.03,
+            "C": 0.01,
+            "D": 0.01,
+            "E": 0.02,
+            "F": 0.02,
+            "G": 0.06,
+            "H": 0.19,
+            "I": 0.17
+          },
+          "confidence": 0.43,
+          "usage": {
+            "input_tokens": 3611,
+            "output_tokens": 80,
+            "cost": 0.000151662,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000151662,
+              "upstream_inference_prompt_cost": 0.000151662,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 289
+        },
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "A",
+          "index": 0,
+          "probabilities": {
+            "A": 0.55,
+            "B": 0.01,
+            "C": 0,
+            "D": 0,
+            "E": 0.01,
+            "F": 0.03,
+            "G": 0.01,
+            "H": 0.18,
+            "I": 0.21
+          },
+          "confidence": 0.49,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 1062
+        }
+      },
+      {
+        "pool": [
+          8192,
+          24576,
+          25092,
+          8224,
+          59396,
+          10245,
+          10752,
+          17024
+        ],
+        "parents": [
+          8224,
+          17024,
+          26629
+        ],
+        "ancestry": {
+          "8192": [
+            8224,
+            8224
+          ],
+          "10245": [
+            26629,
+            26629
+          ],
+          "10752": [
+            17024,
+            26629
+          ],
+          "24576": [
+            8224,
+            17024
+          ],
+          "25092": [
+            26629,
+            17024
+          ],
+          "59396": [
+            26629,
+            17024
+          ]
+        },
+        "board": [
+          17024,
+          0,
+          25092,
+          59396,
+          8192,
+          8224,
+          10245,
+          24576,
+          10752
+        ],
+        "fitness": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "A",
+          "index": 0,
+          "probabilities": {
+            "A": 0.92,
+            "B": 0.04,
+            "C": 0.02,
+            "D": 0.01,
+            "E": 0,
+            "F": 0,
+            "G": 0,
+            "H": 0.01
+          },
+          "confidence": 0.91,
+          "usage": {
+            "input_tokens": 3304,
+            "output_tokens": 73,
+            "cost": 0.000138768,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000138768,
+              "upstream_inference_prompt_cost": 0.000138768,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 416
+        },
+        "game": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "B",
+          "index": 1,
+          "probabilities": {
+            "A": 0,
+            "B": 0.94,
+            "C": 0,
+            "D": 0,
+            "E": 0.05,
+            "F": 0,
+            "G": 0,
+            "H": 0.01,
+            "I": 0
+          },
+          "confidence": 0.93,
+          "usage": {
+            "input_tokens": 3622,
+            "output_tokens": 80,
+            "cost": 0.000152124,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000152124,
+              "upstream_inference_prompt_cost": 0.000152124,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 250
+        },
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "B",
+          "index": 1,
+          "probabilities": {
+            "A": 0.03,
+            "B": 0.38,
+            "C": 0.04,
+            "D": 0,
+            "E": 0.32,
+            "F": 0.01,
+            "G": 0,
+            "H": 0.21,
+            "I": 0.01
+          },
+          "confidence": 0.3,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 455
+        }
+      },
+      {
+        "pool": [
+          8192,
+          548868,
+          10240,
+          8709,
+          24577,
+          8448,
+          24576,
+          8208
+        ],
+        "parents": [
+          8192,
+          24576,
+          25092
+        ],
+        "ancestry": {
+          "8208": [
+            8192,
+            24576
+          ],
+          "8448": [
+            8192,
+            24576
+          ],
+          "8709": [
+            25092,
+            8192
+          ],
+          "10240": [
+            24576,
+            8192
+          ],
+          "24577": [
+            24576,
+            24576
+          ],
+          "548868": [
+            8192,
+            25092
+          ]
+        },
+        "board": [
+          8448,
+          548868,
+          24576,
+          8192,
+          10240,
+          8709,
+          8208,
+          0,
+          24577
+        ],
+        "fitness": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "A",
+          "index": 0,
+          "probabilities": {
+            "A": 0.82,
+            "B": 0.01,
+            "C": 0,
+            "D": 0.01,
+            "E": 0.02,
+            "F": 0.01,
+            "G": 0.12,
+            "H": 0.01
+          },
+          "confidence": 0.79,
+          "usage": {
+            "input_tokens": 3288,
+            "output_tokens": 73,
+            "cost": 0.000138096,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000138096,
+              "upstream_inference_prompt_cost": 0.000138096,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 471
+        },
+        "game": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "H",
+          "index": 7,
+          "probabilities": {
+            "A": 0.02,
+            "B": 0,
+            "C": 0.01,
+            "D": 0.27,
+            "E": 0,
+            "F": 0,
+            "G": 0,
+            "H": 0.7,
+            "I": 0
+          },
+          "confidence": 0.66,
+          "usage": {
+            "input_tokens": 3614,
+            "output_tokens": 80,
+            "cost": 0.000151788,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000151788,
+              "upstream_inference_prompt_cost": 0.000151788,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 270
+        },
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "H",
+          "index": 7,
+          "probabilities": {
+            "A": 0.04,
+            "B": 0.01,
+            "C": 0.06,
+            "D": 0.16,
+            "E": 0.01,
+            "F": 0.01,
+            "G": 0.01,
+            "H": 0.62,
+            "I": 0.08
+          },
+          "confidence": 0.57,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 696
+        }
+      },
+      {
+        "pool": [
+          24576,
+          26624,
+          8193,
+          16384,
+          8225,
+          90112,
+          8192,
+          1073152
+        ],
+        "parents": [
+          8192,
+          24576,
+          24577
+        ],
+        "ancestry": {
+          "8193": [
+            24576,
+            24577
+          ],
+          "8225": [
+            24577,
+            8192
+          ],
+          "16384": [
+            8192,
+            24576
+          ],
+          "26624": [
+            24576,
+            24576
+          ],
+          "90112": [
+            24576,
+            24576
+          ],
+          "1073152": [
+            24577,
+            24576
+          ]
+        },
+        "board": [
+          8225,
+          8192,
+          8193,
+          0,
+          16384,
+          24576,
+          26624,
+          90112,
+          1073152
+        ],
+        "fitness": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "D",
+          "index": 3,
+          "probabilities": {
+            "A": 0.06,
+            "B": 0,
+            "C": 0.04,
+            "D": 0.45,
+            "E": 0,
+            "F": 0,
+            "G": 0.44,
+            "H": 0.01
+          },
+          "confidence": 0.37,
+          "usage": {
+            "input_tokens": 3287,
+            "output_tokens": 73,
+            "cost": 0.000138054,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000138054,
+              "upstream_inference_prompt_cost": 0.000138054,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 460
+        },
+        "game": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "D",
+          "index": 3,
+          "probabilities": {
+            "A": 0,
+            "B": 0.03,
+            "C": 0.01,
+            "D": 0.92,
+            "E": 0.02,
+            "F": 0.02,
+            "G": 0,
+            "H": 0,
+            "I": 0
+          },
+          "confidence": 0.91,
+          "usage": {
+            "input_tokens": 3620,
+            "output_tokens": 80,
+            "cost": 0.00015204,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.00015204,
+              "upstream_inference_prompt_cost": 0.00015204,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 301
+        },
+        "arena": {
+          "model": "typesafe/jev-1.14-20261014",
+          "choice": "B",
+          "index": 1,
+          "probabilities": {
+            "A": 0,
+            "B": 0.3,
+            "C": 0.09,
+            "D": 0.2,
+            "E": 0.29,
+            "F": 0.08,
+            "G": 0.01,
+            "H": 0.01,
+            "I": 0.02
+          },
+          "confidence": 0.21,
+          "usage": {
+            "input_tokens": 4436,
+            "output_tokens": 80,
+            "cost": 0.000186312,
+            "is_byok": false,
+            "cost_details": {
+              "upstream_inference_cost": 0.000186312,
+              "upstream_inference_prompt_cost": 0.000186312,
+              "upstream_inference_completions_cost": 0
+            }
+          },
+          "elapsedMs": 473
+        }
+      }
+    ]
+  }
+]

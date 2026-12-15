@@ -1,0 +1,205 @@
+{
+  "regions": 1542,
+  "rounds": [
+    {
+      "model": "typesafe/jev-1.14-20261014",
+      "choice": "H",
+      "index": 7,
+      "probabilities": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0.01,
+        "E": 0,
+        "F": 0,
+        "G": 0,
+        "H": 0.99,
+        "I": 0,
+        "J": 0
+      },
+      "confidence": 0.99,
+      "usage": {
+        "input_tokens": 2998,
+        "output_tokens": 87,
+        "cost": 0.000125916,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.000125916,
+          "upstream_inference_prompt_cost": 0.000125916,
+          "upstream_inference_completions_cost": 0
+        }
+      },
+      "boxes": [
+        {
+          "left": 576,
+          "top": 60,
+          "width": 25,
+          "height": 22
+        },
+        {
+          "left": 721,
+          "top": 66,
+          "width": 18,
+          "height": 20
+        },
+        {
+          "left": 753,
+          "top": 153,
+          "width": 27,
+          "height": 29
+        },
+        {
+          "left": 1087,
+          "top": 444,
+          "width": 25,
+          "height": 28
+        },
+        {
+          "left": 562,
+          "top": 489,
+          "width": 24,
+          "height": 25
+        },
+        {
+          "left": 958,
+          "top": 522,
+          "width": 28,
+          "height": 26
+        },
+        {
+          "left": 302,
+          "top": 585,
+          "width": 23,
+          "height": 24
+        },
+        {
+          "left": 1176,
+          "top": 600,
+          "width": 21,
+          "height": 28
+        },
+        {
+          "left": 446,
+          "top": 799,
+          "width": 26,
+          "height": 28
+        },
+        {
+          "left": 1534,
+          "top": 877,
+          "width": 23,
+          "height": 23
+        }
+      ],
+      "selected": {
+        "left": 1176,
+        "top": 600,
+        "width": 21,
+        "height": 28
+      }
+    },
+    {
+      "model": "typesafe/jev-1.14-20261014",
+      "choice": "C",
+      "index": 2,
+      "probabilities": {
+        "A": 0,
+        "B": 0,
+        "C": 0.99,
+        "D": 0,
+        "E": 0,
+        "F": 0,
+        "G": 0.01,
+        "H": 0,
+        "I": 0,
+        "J": 0
+      },
+      "confidence": 0.99,
+      "usage": {
+        "input_tokens": 2999,
+        "output_tokens": 87,
+        "cost": 0.000125958,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.000125958,
+          "upstream_inference_prompt_cost": 0.000125958,
+          "upstream_inference_completions_cost": 0
+        }
+      },
+      "boxes": [
+        {
+          "left": 1534,
+          "top": 877,
+          "width": 23,
+          "height": 23
+        },
+        {
+          "left": 446,
+          "top": 799,
+          "width": 26,
+          "height": 28
+        },
+        {
+          "left": 1176,
+          "top": 600,
+          "width": 21,
+          "height": 28
+        },
+        {
+          "left": 302,
+          "top": 585,
+          "width": 23,
+          "height": 24
+        },
+        {
+          "left": 958,
+          "top": 522,
+          "width": 28,
+          "height": 26
+        },
+        {
+          "left": 562,
+          "top": 489,
+          "width": 24,
+          "height": 25
+        },
+        {
+          "left": 1087,
+          "top": 444,
+          "width": 25,
+          "height": 28
+        },
+        {
+          "left": 753,
+          "top": 153,
+          "width": 27,
+          "height": 29
+        },
+        {
+          "left": 721,
+          "top": 66,
+          "width": 18,
+          "height": 20
+        },
+        {
+          "left": 576,
+          "top": 60,
+          "width": 25,
+          "height": 22
+        }
+      ],
+      "selected": {
+        "left": 1176,
+        "top": 600,
+        "width": 21,
+        "height": 28
+      }
+    }
+  ],
+  "match": {
+    "left": 1176,
+    "top": 600,
+    "width": 21,
+    "height": 28
+  }
+}
