@@ -161,9 +161,6 @@ nav button[aria-current]:after {
 .round:hover:not(:disabled) {
   background: #ffffff0d;
 }
-.utils button[aria-pressed='true'] {
-  color: var(--pink);
-}
 footer {
   min-height: 72px;
   border-top: 1px solid var(--line);

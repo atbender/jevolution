@@ -7,8 +7,6 @@ const icons = {
   next: '<path d="M9 6l6 6-6 6"/>',
   prev: '<path d="m15 6-6 6 6 6"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
-  off: '<path d="M3 9h4l5-4v14l-5-4H3ZM16 10l5 5m-5 0 5-5"/>',
-  on: '<path d="M3 9h4l5-4v14l-5-4H3Zm13 0a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5-.1C14.5 11 12 11 12 13m0 3h.01"/>',
   code: '<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>',
   arrow: '<path d="M6 18 18 6M6 6h12v12"/>',

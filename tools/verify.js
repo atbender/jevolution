@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' })
 const leagues = JSON.parse(readFileSync('data/league.json'))
 const issues = []
+assert.doesNotMatch(readFileSync('dist/index.html', 'utf8'), /AudioContext|Toggle sound|<audio\b/i)
 try {
   for (const [width, height] of [
     [1440, 900],

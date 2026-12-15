@@ -28,8 +28,6 @@ let current = 'home',
   cleanup = () => {},
   handlers = {},
   series = 1,
-  sound = false,
-  audio,
   timer
 const tracks = [...leagues, ...extra]
 let track = series
@@ -51,24 +49,8 @@ $('nav').innerHTML = labels
   )
   .join('')
 $('#info').innerHTML = icon('info')
-$('#sound').innerHTML = icon('off')
 $('#byline').innerHTML = glyph() + '<span>Powered by <b>Jev 1.14</b></span>'
 $('#source').innerHTML = icon('code') + 'Source code' + icon('arrow')
-function tone(freq = 530, len = 0.12, offset = 0) {
-  if (!sound || !window.AudioContext) return
-  audio ??= new AudioContext()
-  if (audio.state === 'suspended') audio.resume()
-  const oscillator = audio.createOscillator(),
-    gain = audio.createGain(),
-    now = audio.currentTime + offset
-  oscillator.frequency.value = freq
-  gain.gain.setValueAtTime(0.0001, now)
-  gain.gain.exponentialRampToValueAtTime(0.08, now + 0.01)
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + len)
-  oscillator.connect(gain).connect(audio.destination)
-  oscillator.start(now)
-  oscillator.stop(now + len)
-}
 function notify(msg) {
   clearTimeout(timer)
   $('#notice').textContent = msg
@@ -98,19 +80,12 @@ function about() {
   dialog.showModal()
 }
 $('#info').onclick = about
-$('#sound').onclick = () => {
-  sound = !sound
-  $('#sound').setAttribute('aria-pressed', sound)
-  $('#sound').innerHTML = icon(sound ? 'on' : 'off')
-  if (sound) tone(790)
-}
 dialog.onclick = (e) => {
   if (e.target === dialog) dialog.close()
 }
 document.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-go],[data-do]')
   if (!btn || btn.disabled) return
-  tone(490, 0.06)
   if (btn.dataset.go) navigate(btn.dataset.go)
   else if (btn.dataset.do === 'close') dialog.close()
   else handlers[btn.dataset.do]?.(btn, e)
@@ -209,7 +184,6 @@ function runHunt() {
     const next = elapsed < 2.4 ? 0 : elapsed < 4.3 ? 1 : elapsed < 8.3 ? 2 : elapsed < 10.6 ? 3 : 4
     if (next !== phase) {
       phase = next
-      tone(300 + phase * 180)
       $('#phase').textContent = [
         'Scan',
         'Shape filter',
@@ -517,7 +491,6 @@ function evolve() {
       elapsed += Math.min(100, Math.max(0, now - last))
       if (elapsed >= duration) {
         go(index + 1, true)
-        tone(final ? 910 : 380 + index * 75)
       } else drawFrame()
     }
     last = now
@@ -626,7 +599,6 @@ function play() {
       model.textContent = seconds(aiMs)
       mark('#model', aiRight)
       if (choice === undefined) {
-        tone(aiRight ? 720 : 210, 0.15)
         if (aiRight) scoreboard(1)
         announce(
           aiRight ? 'Jev found it!' : 'Jev missed!',
@@ -697,7 +669,6 @@ function play() {
         announce('Go!', 'Find the exact match.')
         $('#human small').textContent = $('#model small').textContent = 'Searching'
         start = now
-        tone(800, 0.1)
       }
       const ms = Math.round(now - start)
       if (choice === undefined) human.textContent = seconds(ms)
@@ -715,7 +686,6 @@ function play() {
       human.textContent = seconds(selectedMs)
       const correct = g.board[choice] === 0
       mark('#human', correct)
-      tone(correct ? 740 : 190, 0.2)
       tiles.forEach((t) => (t.disabled = true))
       button.classList.add('locked')
       if (!jevDone && selectedMs >= aiMs) jevFinish()
