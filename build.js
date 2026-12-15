@@ -54,6 +54,8 @@ execFileSync('zip', [
   'benchmark.js',
   'assets/ref.png',
   'assets/puzzle.jpg',
+  'media/evolution.gif',
+  'media/jevolution.mp4',
   '.gitignore',
 ])
 const bundle = await build({

@@ -1,8 +1,16 @@
 # Jevolution
 
-[Play Jevolution](https://atbender.github.io/jevolution/) · [Jump to the rematch](https://atbender.github.io/jevolution/#play)
+[Play Jevolution](https://atbender.github.io/jevolution/) · [Race Jev](https://atbender.github.io/jevolution/#play) · [Watch the 20-second video](https://atbender.github.io/jevolution/media/jevolution.mp4)
 
-Can you find the mark that fooled Jev?
+Jev found the TypeSafe logo. Then I used its scores to breed more convincing fakes. By the fifth generation, Jev picked one of them. Can you spot the original?
+
+<p align="center">
+  <a href="https://atbender.github.io/jevolution/media/jevolution.mp4">
+    <img src="media/evolution.gif" width="352" alt="Four generations of evolving logos. Jev’s score for the original falls from 91% to 44%.">
+  </a>
+  <br>
+  <a href="https://atbender.github.io/jevolution/media/jevolution.mp4">Watch the fifth generation and the reveal</a> · Silent MP4
+</p>
 
 This is an independent entry for [Zach’s TypeSafe logo challenge](https://x.com/prodnotgod/status/2132626327610278035). The game runs entirely in a browser. You can inspect the real model decisions and reproduce the experiments with Node.js.
 
@@ -40,7 +48,7 @@ npm run verify
 npm run film
 ```
 
-The tests reconstruct every generation using its recorded decisions and check all boards for duplicate drawings. The browser checks use local Chrome via Playwright. Run the build before browser checks or film rendering. The film script also needs FFmpeg with libx264 and AAC. It makes a 30-second trailer in `dist/Jevolution.mp4` with a synthesized score. The hunt and evolution sequences are replays paced for viewing.
+The tests reconstruct every generation using its recorded decisions and check all boards for duplicate drawings. The browser checks use local Chrome via Playwright. Run the build before browser checks or film rendering. The film script also needs FFmpeg with libx264 and AAC. It makes a separate 30-second trailer in `dist/Jevolution.mp4` with a synthesized score. The [silent video above](media/jevolution.mp4) follows the ancestry of Jev’s final pick in Series 02. Both videos replay recorded decisions at a pace chosen for viewing.
 
 ## Run new decisions
 
